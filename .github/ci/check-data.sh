@@ -12,9 +12,15 @@ for f in $(files '*.lua'); do luac5.4 -p "$f" || { echo "lua syntax error: $f"; 
 gate "Lua syntax ($(files '*.lua' | wc -l) files)" "$bad"
 
 bad=0
-for f in $(files '*.py'); do python3 -m py_compile "$f" || { echo "python syntax error: $f"; bad=1; }; done
-find . -name '__pycache__' -type d -not -path './.git/*' -prune -exec rm -rf {} + 2>/dev/null
+# ast.parse checks syntax without writing .pyc files (some are tracked in this repo).
+for f in $(files '*.py'); do
+    python3 -c 'import ast, sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1])' "$f" || { echo "python syntax error: $f"; bad=1; }
+done
 gate "Python syntax ($(files '*.py' | wc -l) files)" "$bad"
+
+pyc=$(find . -name '*.pyc' -not -path './.git/*' | sort)
+echo "INFO  compiled .pyc files in the tree (non-blocking):${pyc:- none}"
+summary "- compiled .pyc files in the tree: \`${pyc:- none}\`"
 
 # Lang files are QML JS libraries: ".pragma library" is not valid plain JS, so strip it.
 bad=0
