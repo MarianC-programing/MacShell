@@ -94,9 +94,9 @@ La PR de sincronización se mergea con **merge commit**, no con squash: así los
 quedan como ancestros de `main` y la siguiente sincronización solo trae lo nuevo. Un squash perdería
 ese ancestro y cada sincronización volvería a chocar con los mismos cambios.
 
-Si hay conflictos, se resuelven a favor de upstream salvo en las líneas que figuran en `PATCHES.md`
-(tarea F2.3). Después de una sincronización se reejecutan F1.2 (instalador en contenedor) y,
-antes de un release, F4.
+Si hay conflictos, se resuelven a favor de upstream salvo en las líneas que figuran en
+[PATCHES.md](PATCHES.md). Después de una sincronización se reejecutan F1.2 (instalador en
+contenedor) y, antes de un release, F4.
 
 Alternativa descartada: rebasar los parches sobre upstream. Obliga a reescribir `main`, y la
 protección prohíbe el force-push.

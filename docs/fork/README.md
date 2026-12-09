@@ -14,14 +14,16 @@ Ruta local: `/home/marian01/src/MacShell/docs/fork/`
 | [PLAN.md](PLAN.md) | Fases, tareas con criterios de aceptación, riesgos y orden. |
 | [WORKFLOW.md](WORKFLOW.md) | Reglas de trabajo: ramas, PR, CI, autorizaciones y cómo traer cambios de upstream. |
 | [DECISIONS.md](DECISIONS.md) | Decisiones tomadas y decisiones que esperan respuesta. |
+| [PATCHES.md](PATCHES.md) | Cada diferencia con upstream, su motivo y qué conservar al sincronizar. |
 
 ## Resumen en cinco líneas
 
-1. El fork ya tiene `main` igual a upstream (0.5.3) más un CI de 6 checks, protegido.
-2. El soporte Debian 13 existe en una rama del fork, pero todavía no está en `main`.
-3. La rama por defecto del fork sigue siendo una rama vieja (`debian-support`).
-4. La protección actual (historial lineal) choca con la forma natural de traer upstream.
-5. La primera fase ordena eso antes de añadir nada nuevo.
+1. `main` = upstream 0.5.3 + CI + soporte Debian 13 + planificación, protegido con 6 checks.
+2. F0 está completo: rama por defecto `main`, sin historial lineal, ramas viejas borradas, issues y
+   `delete_branch_on_merge` activos, `enforce_admins` activo.
+3. F1 está completo: el soporte Debian 13 está en `main` y el job `apt-packages` corre en cada PR.
+4. F1.2 se probó en contenedor `debian:trixie`; la prueba en sesión real sigue pendiente (F4).
+5. F2.3 deja la lista de parches; faltan F2.1, F2.2 y las fases F3–F6.
 
 ## Reglas permanentes
 

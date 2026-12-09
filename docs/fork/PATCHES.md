@@ -1,0 +1,90 @@
+# Parches del fork frente a upstream
+
+Base upstream: `0.5.3` (`a4144b3`). `main` del fork al escribir esto: `bc0f591` (2026-12-09).
+Este archivo sirve para decidir qué conservar cuando una sincronización con upstream toque los
+mismos archivos. El procedimiento está en [WORKFLOW.md](WORKFLOW.md).
+
+Comprobar las diferencias actuales:
+
+```bash
+git fetch origin
+git diff --stat origin/main..fork/main
+git log --oneline origin/main..fork/main
+```
+
+## Resumen
+
+| Área | Archivos | Motivo | Riesgo de conflicto |
+| --- | --- | --- | --- |
+| CI del fork | `.github/ci/`, `.github/workflows/ci.yml`, `.github/dependabot.yml` | Proteger `main` y detectar roturas de shell, datos, QML, paquetes apt, secretos y workflows | Bajo, salvo que upstream añada su propio CI |
+| Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, una línea de `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
+| Planificación | `docs/fork/`, `AGENTS.md` | Estado, decisiones, flujo de trabajo e instrucciones para agentes | Ninguno, salvo que upstream cree los mismos archivos |
+
+## 1. CI del fork
+
+Todo `.github/` es nuevo respecto a upstream:
+
+- `ci.yml`: 6 jobs (`shell`, `data`, `qml`, `apt-packages`, `secrets`, `workflows`) sobre
+  `debian:trixie`; acciones fijadas por SHA; permisos de solo lectura.
+- `ci/*.sh`: comprobaciones y resumen para GitHub Actions.
+- `dependabot.yml`: actualizaciones de las acciones fijadas.
+
+**Motivo:** `main` solo se toca por PR; el CI demuestra que los scripts parsean, que los QML se
+parsean con Qt 6.8, que los paquetes apt existen en trixie, que no hay secretos en el historial y
+que los workflows son válidos.
+
+**Al sincronizar:** si upstream añade su propio CI, no se mezclan sin decisión. Se conserva el del
+fork salvo que el de upstream cubra lo mismo. `check-apt.sh` extrae los paquetes con
+`sed -n '/^APT_QT_PKGS=(/,/^)/p' install.sh`; si upstream renombra o mueve ese array, el check se
+salta con un `NOTICE` en vez de fallar. Actualizar el patrón o el array en el mismo cambio.
+
+## 2. Soporte Debian 13
+
+### `install.sh`
+
+Los cambios están acotados a bloques de compatibilidad (F1.3):
+
+| Bloque | Qué hace |
+| --- | --- |
+| `LIBS` | Añade `python-numpy`, que necesita `macshell-make-sounds.py`. |
+| `APT_QT_PKGS` + `check_deps` | Instala los 12 paquetes Qt/QML que Debian reparte por separado (`qt6-wayland`, `qt6-svg-plugins`, `qml6-module-qtquick*`, `qml6-module-qtqml*`, `qml6-module-qtcore`, `qml6-module-qtmultimedia`). |
+| `pkg_for` (dnf) | `python-numpy` → `python3-numpy`; `mesa` → `mesa-dri-drivers`. |
+| `pkg_for` (apt) | `python-numpy` → `python3-numpy`; `mesa` → `libgl1-mesa-dri`; `polkit` → `pkexec` (arrastra `polkitd`). |
+| `install_extra_sources` | En Debian 13 remite a `trixie-backports` para Hyprland, Quickshell y los helpers Hypr*; en el resto, a compilar desde fuente. |
+| `EXCLUDES` | Excluye `compat/` de la copia a `~/.config/quickshell/MacShell`. |
+| `qt_version`, `version_lt`, `apply_compat` | Detecta Qt; si es menor que 6.9 instala el shim `RectangularShadow.qml` en MacShell y MacLock; si falta «Inter Variable», crea el alias de fontconfig a «Inter». |
+| Llamada a `apply_compat` | Se ejecuta tras copiar los archivos y antes de compilar shaders. |
+
+**Motivo:** Qt 6.8 no tiene `RectangularShadow` (existe desde 6.9), Debian parte Qt en muchos
+paquetes y no trae «Inter Variable». Sin esto, MacShell y MacLock no cargan o pierden la fuente.
+
+**Riesgo:** alto. Upstream reescribe `install.sh` a menudo. Al resolver un conflicto, conservar
+estos bloques y volver a ejecutar la prueba de contenedor F1.2 y el CI. Si upstream cambia la
+estructura de dependencias, adaptar `APT_QT_PKGS` y `pkg_for` antes de dar el merge por bueno.
+
+### `compat/qt-6.8/RectangularShadow.qml`
+
+Implementación de respaldo del tipo de Qt 6.9 para Qt 6.8. Se copia junto a la configuración
+instalada, no se carga desde el repositorio. Con Qt desconocido también se instala: es inofensivo en
+versiones nuevas. **Riesgo:** bajo; solo cambia si Qt cambia la API del tipo.
+
+### `docs/DEBIAN.md` y `README.md`
+
+Guía de instalación en Debian 13 y una línea en el README que remite a ella. **Riesgo:** bajo.
+Mantener la guía al día si cambian los paquetes o el procedimiento.
+
+## 3. Planificación y AGENTS
+
+`docs/fork/` (contexto, plan, decisiones, workflow y este archivo) y `AGENTS.md` son propios del
+fork. No afectan a la ejecución de MacShell. **Al sincronizar:** no se reemplazan por archivos de
+upstream; si upstream crea un `AGENTS.md`, se fusiona el contenido útil y se conserva el flujo del
+fork.
+
+## 4. Reglas al reaplicar
+
+1. La sincronización se hace en una rama `sync/upstream-<versión>` y se mergea con **merge commit**,
+   no con squash, para conservar el ancestro común.
+2. Los conflictos se resuelven a favor de upstream salvo en los bloques de las tablas anteriores.
+3. Después de resolver: `bash -n install.sh`, CI local (`shell`, `data`, `qml`, `apt`) y GitHub.
+4. Si el cambio toca el instalador, repetir F1.2 en un contenedor `debian:trixie` limpio.
+5. Actualizar [CONTEXT.md](CONTEXT.md) con la nueva base y este archivo si cambia algún parche.
