@@ -5,11 +5,21 @@ recomendación y su coste.
 
 ## Tomadas
 
+### D1. Rama por defecto del fork
+Tomada y aplicada el 2026-12-09: **`main`**, con `gh repo edit --default-branch main`. Los PR nuevos
+apuntan a `main` sin indicarlo.
+
+### D2. Historial lineal frente a sincronizar con upstream
+Tomada y aplicada el 2026-12-09: **opción A**, quitar la exigencia de historial lineal. La
+protección de `main` mantiene los 6 checks, la rama al día, sin force-push ni borrado y
+`enforce_admins` desactivado; los merge commits ya están permitidos. Los PR propios se siguen
+mergeando con squash por convención, no por regla técnica.
+
 ### D3. `enforce_admins` desactivado en `main`
 La protección aplica a los PR, pero la cuenta dueña puede saltársela. Motivo: poder sincronizar
 `main` con upstream por avance rápido sin pasar por un PR. Coste: nada impide técnicamente un push
-directo del dueño, así que depende de seguir [WORKFLOW.md](WORKFLOW.md). Se revisa si D2 se resuelve
-con merge commits, porque entonces ya no hace falta la excepción.
+directo del dueño, así que depende de seguir [WORKFLOW.md](WORKFLOW.md). La revisión que pedía esta
+decisión llegó con D2 (2026-12-09); ver D10.
 
 ### D5. El PR #63 de upstream queda abierto y sin tocar
 No se invierte más trabajo en upstream por ahora. El fork es la referencia. No se cierra para no
@@ -20,22 +30,6 @@ No resuelve los imports de Quickshell y estaría en rojo desde el primer día. `
 y garantiza solo que los archivos se parsean. En F3.4 se fija un tope para que no empeore.
 
 ## Pendientes
-
-### D1. Rama por defecto del fork
-Hoy es `debian-support` (vieja). Recomendación: **cambiarla a `main`** (F0.1). Coste: ninguno
-relevante; los PR nuevos dejan de apuntar a una rama obsoleta.
-
-### D2. Historial lineal frente a sincronizar con upstream
-La protección actual exige historial lineal, lo que prohíbe merge commits. Para traer upstream sin
-perder el ancestro común se necesitan merge commits (ver [WORKFLOW.md](WORKFLOW.md)).
-
-| Opción | Efecto |
-| --- | --- |
-| A. Quitar la exigencia de historial lineal (recomendada) | Permite el merge commit en las PR de sincronización. Los PR propios se siguen mergeando con squash por convención, no por regla técnica. El fork ya permite merge commit en sus ajustes. |
-| B. Mantener historial lineal y sincronizar con squash | Cada sincronización pierde el ancestro y los conflictos se repiten. No recomendada. |
-| C. Mantener historial lineal y rebasar parches | Exige force-push sobre `main`, que la protección prohíbe. Descartada. |
-
-Bloquea F0.2 y F2.
 
 ### D4. Esquema de versiones del fork
 Recomendación: `<versión de upstream>-debian.<n>`, por ejemplo `0.5.3-debian.1`, para saber qué base
@@ -55,3 +49,9 @@ después con el resultado.
 ### D9. Ubuntu como destino
 El soporte actual solo se probó en Debian 13. Recomendación: **no declarar soporte para Ubuntu** hasta
 tener un job de CI o una prueba real en esa distribución. No hay ninguna hoy.
+
+### D10. Revisar `enforce_admins`
+D2 se resolvió con merge commits (2026-12-09), así que la excepción de D3 ya no es necesaria para
+sincronizar. Recomendación: **volver a activar `enforce_admins`** para que la protección también
+aplique a la cuenta dueña. Coste: una sincronización de emergencia tendría que pasar por PR, como
+cualquier otro cambio.

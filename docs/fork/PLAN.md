@@ -30,6 +30,9 @@ Riesgo bajo. Depende de las decisiones D1, D2 y D6 de [DECISIONS.md](DECISIONS.m
 | F0.4 Activar `delete_branch_on_merge` | Las ramas mergeadas desaparecen solas. |
 | F0.5 Comprobar si los issues están habilitados y crear etiquetas | Existen etiquetas de tipo, área, prioridad y riesgo. Si los issues están apagados, se activan. |
 
+Estado 2026-12-09: F0.1 y F0.2 aplicados (rama por defecto `main`; historial lineal ya no se exige).
+F0.3–F0.5 pendientes.
+
 ## F1. Integrar Debian 13 en `main`
 
 Riesgo medio: toca `install.sh`, que upstream reescribe con frecuencia.
@@ -40,7 +43,13 @@ Riesgo medio: toca `install.sh`, que upstream reescribe con frecuencia.
 | F1.2 Prueba del instalador en contenedor `debian:trixie` | `install.sh` corre hasta el final en una instalación limpia (sin servicios ni autoarranque, a definir tras leer los flags), o se documenta con precisión qué parte no se puede probar en un contenedor. |
 | F1.3 Mantener el parche pequeño | Los cambios en `install.sh` quedan acotados a las funciones de compatibilidad, para que los conflictos futuros con upstream sean pocos. |
 
-Evidencia pendiente: hoy solo se ejecutó `bash -n` sobre el `install.sh` rebasado.
+Estado 2026-12-09: F1.2 hecha. `install.sh` corrió hasta el final en un contenedor `debian:trixie`
+limpio (usuario no root con sudo, `--yes --no-services --no-autostart --no-start --no-gui
+--no-verify`, sin iniciar servicios): exit 0 y 26 comprobaciones en verde (12 paquetes Qt, shim,
+alias de fuente, sonidos, `libgl1-mesa-dri`, `pkexec`, `python3-numpy`, sin autostart ni timer). La
+prueba encontró y corrigió los mapeos apt de `mesa`, `polkit` y `python-numpy`; los dos commits
+están en `feature/debian-13-compat` (sin push). No cubre Quickshell/Hyprland de backports, PAM ni la
+sesión real: quedan en F4. F1.1 y F1.3 pendientes.
 
 ## F2. Mantener el fork al día con upstream
 

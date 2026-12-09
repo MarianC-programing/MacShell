@@ -1,7 +1,8 @@
 # Contexto del fork (estado verificado)
 
-Fecha de verificación: 2026-12-08. Todo lo de esta página se comprobó en la máquina o en GitHub
-ese día, salvo lo marcado como "no verificado".
+Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, el estado de la
+protección y la prueba F1.2. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo
+lo marcado como "no verificado".
 
 ## Repositorios
 
@@ -19,9 +20,9 @@ Estructura del repositorio: `MacShell/` (shell de Quickshell), `MacLock/`, `MacG
 
 | Rama | Dónde | Qué es |
 | --- | --- | --- |
-| `main` | fork | Igual que upstream 0.5.3 más el CI (`1d30c6c`). Protegida. |
-| `feature/debian-13-compat` | fork y local | Soporte Debian 13 en un solo commit sobre upstream 0.5.3 (`dab01a0`). Es el contenido del PR #63. |
-| `debian-support` | fork | Rama **por defecto** del fork. Vieja. |
+| `main` | fork | Igual que upstream 0.5.3 más el CI (`1d30c6c`). Protegida. **Rama por defecto desde el 2026-12-09.** |
+| `feature/debian-13-compat` | fork y local | Soporte Debian 13 sobre upstream 0.5.3 (`dab01a0` en el fork, más dos commits locales con los mapeos apt y la evidencia de F1.2). Base del PR #63. |
+| `debian-support` | fork | Rama vieja; ya no es la default. |
 | `debian-13-support` | fork | Rama vieja del PR #9, ya cerrado. |
 | `backup/debian-wip-2026-12-06` | solo local | Respaldo del trabajo sin commitear de antes del rebase (`f2b2a89`). |
 | `docs/fork-plan` | solo local | Esta carpeta de planificación. |
@@ -55,8 +56,9 @@ Hallazgos informativos del CI en `main`:
 ## Protección de `main` (fork)
 
 Checks obligatorios: los 6 jobs, con la rama al día. Solo por PR (0 aprobaciones requeridas),
-historial lineal, conversaciones resueltas, sin force-push ni borrado. `enforce_admins` está
-desactivado.
+conversaciones resueltas, sin force-push ni borrado. **El historial lineal ya no se exige**
+(D2, 2026-12-09), así que los merge commits están permitidos. `enforce_admins` sigue desactivado;
+D10 propone volver a activarlo.
 
 Ajustes de merge del fork: merge commit, squash y rebase permitidos. `delete_branch_on_merge` desactivado.
 
@@ -67,8 +69,17 @@ Ajustes de merge del fork: merge commit, squash y rebase permitidos. `delete_bra
 - Instala el shim `compat/qt-6.8/RectangularShadow.qml` si Qt es menor que 6.9. El tipo lo usan
   `MacDock`, `SPopUp` y `MacLock`.
 - Alias de la fuente `Inter Variable` a `Inter` con fontconfig.
+- Traduce nombres de paquete que Debian cambia: `mesa` → `libgl1-mesa-dri`, `polkit` → `pkexec`
+  (arrastra `polkitd`) y `python-numpy` → `python3-numpy`, que necesita `macshell-make-sounds.py`.
 - Guía en `docs/DEBIAN.md` y una línea en el README.
-- Pasó `bash -n`. **No se volvió a ejecutar el instalador completo** tras el rebase sobre 0.5.3.
+- **F1.2 ejecutada el 2026-12-09** en un contenedor `debian:trixie` limpio, como usuario no root
+  con sudo: `install.sh --from-dir <árbol> --yes --no-services --no-autostart --no-start
+  --no-gui --no-verify` termina con exit 0. Verificados los 12 paquetes Qt, el shim en MacShell y
+  MacLock, el alias de fuente, los sonidos, `libgl1-mesa-dri`, `pkexec` y `python3-numpy`; sin
+  autostart ni timer. No prueba Quickshell/Hyprland de backports, PAM, `MacInstaller`/`MacGreeter`
+  ni la sesión real: eso sigue en F4.
+- La rama tiene dos commits más que `dab01a0` (mapeos apt y evidencia en `docs/DEBIAN.md`), aún
+  sin push ni PR (F1.1).
 
 ## Bluetooth
 
@@ -84,6 +95,9 @@ mismo cambio hecho a mano, con respaldo `MacBar.qml.bak-antes-bluetooth`.
 - `git push` por SSH falla desde el shell de trabajo (la clave tiene passphrase). Se publica por
   HTTPS con el token de `gh`, solo por comando:
   `git -c credential.helper='!gh auth git-credential' push https://github.com/MarianC-programing/MacShell.git <rama>`
+- El token de `gh` tiene scopes `repo`, `gist`, `read:org` y `admin:public_key`, pero **no
+  `workflow`**. Un push que modifique `.github/workflows/` puede rechazarse hasta ampliarlo con
+  `gh auth refresh -s workflow` (F2.2).
 
 ## Configuración local fuera del repositorio
 
@@ -96,7 +110,8 @@ mismo cambio hecho a mano, con respaldo `MacBar.qml.bak-antes-bluetooth`.
 
 ## No verificado
 
-- Que el instalador completo funcione tras el rebase sobre 0.5.3.
+- Que el instalador y la sesión completa funcionen en Hyprland real (F4); el contenedor solo
+  cubre la mecánica del instalador.
 - Que `MacInstaller` y `MacGreeter` funcionen con Qt 6.8.
 - Comportamiento visual del shim de `RectangularShadow` frente a la implementación nativa.
 - Ubuntu como destino.
