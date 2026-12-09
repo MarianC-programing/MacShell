@@ -27,6 +27,7 @@ on)
     ;;
 off)
     [ -f "$state" ] || exit 0
+    # shellcheck source=/dev/null
     . "$state"
     hyprctl eval "hl.config({ decoration = { blur = { enabled = $(lua_bool "${blur:-1}") }, shadow = { enabled = $(lua_bool "${shadow:-1}") } }, animations = { enabled = $(lua_bool "${anim:-1}") } })" >/dev/null 2>&1
     pkill -CONT -x mpvpaper 2>/dev/null

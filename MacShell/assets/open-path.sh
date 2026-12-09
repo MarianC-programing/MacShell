@@ -25,7 +25,7 @@ case "$lower" in
     *.appimage)
         if [ ! -x "$p" ] && ! chmod u+x "$p" 2>/dev/null; then note "Can't run AppImage" "$p is not executable and its permissions could not be changed"; exit 1; fi
         if ! command -v fusermount3 >/dev/null 2>&1 && ! command -v fusermount >/dev/null 2>&1; then export APPIMAGE_EXTRACT_AND_RUN=1; fi
-        cd "$(dirname "$p")" 2>/dev/null
+        cd "$(dirname "$p")" 2>/dev/null || true   # p is absolute in practice; nothing to do if it fails
         setsid -f "$p" >/dev/null 2>&1 < /dev/null
         exit 0
         ;;

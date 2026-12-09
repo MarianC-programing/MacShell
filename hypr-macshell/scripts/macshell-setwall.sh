@@ -74,7 +74,7 @@ anim_for() {
 awww_ready() {
     awww query >/dev/null 2>&1 && return 0
     pgrep -x awww-daemon >/dev/null || { setsid awww-daemon >/dev/null 2>&1 & }
-    for i in 1 2 3 4 5 6 7 8 9 10; do awww query >/dev/null 2>&1 && return 0; sleep 0.3; done
+    for _ in 1 2 3 4 5 6 7 8 9 10; do awww query >/dev/null 2>&1 && return 0; sleep 0.3; done
     return 1
 }
 
@@ -89,7 +89,7 @@ stop_video() {
     # mpvpaper can ignore SIGTERM (and a Game Mode SIGSTOP blocks it): wake it, ask, then force it
     pkill -CONT -x mpvpaper 2>/dev/null
     pkill -TERM -x mpvpaper 2>/dev/null
-    for i in 1 2 3 4 5; do pgrep -x mpvpaper >/dev/null || break; sleep 0.1; done
+    for _ in 1 2 3 4 5; do pgrep -x mpvpaper >/dev/null || break; sleep 0.1; done
     pkill -KILL -x mpvpaper 2>/dev/null
 }
 

@@ -65,8 +65,8 @@ según la lista de F4 en [PLAN.md](PLAN.md) y el resultado se anota en la PR.
 
 Seis jobs, todos obligatorios: `shell`, `data`, `qml`, `apt-packages`, `secrets` y `workflows`.
 Los avisos informativos (shellcheck, pyflakes, `qmllint`, shaders, `.pyc`) no bloquean, pero se
-revisan en el resumen de cada ejecución. Las acciones y las imágenes de Docker están fijadas por SHA
-o digest. Dependabot propone las actualizaciones de las acciones.
+revisan en el resumen de cada ejecución; hoy shellcheck está a 0 (F3.1). Las acciones y las imágenes
+de Docker están fijadas por SHA o digest. Dependabot propone las actualizaciones de las acciones.
 
 ## Traer cambios de upstream
 

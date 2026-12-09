@@ -20,6 +20,7 @@ git log --oneline origin/main..fork/main
 | Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, una línea de `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
 | Planificación | `docs/fork/`, `AGENTS.md` | Estado, decisiones, flujo de trabajo e instrucciones para agentes | Ninguno, salvo que upstream cree los mismos archivos |
 | Limpieza | `.gitignore`, una línea de `install.sh` | No versionar bytecode ni copiar archivos de desarrollo a la configuración instalada | Bajo |
+| Avisos de shellcheck | `install.sh`, `MacShell/assets/open-path.sh`, `hypr-macshell/scripts/macshell-gaming.sh`, `macshell-setwall.sh`, `macshell-wallpaper.sh` | Dejar shellcheck a 0 sin cambiar el comportamiento | Bajo |
 
 ## 1. CI del fork
 
@@ -92,7 +93,22 @@ fork.
 desarrollo que no estuviera en `EXCLUDES`. **Riesgo:** bajo; solo hay que conservar `.gitignore` en
 la lista de exclusiones si upstream reescribe esa línea.
 
-## 5. Reglas al reaplicar
+## 5. Avisos de shellcheck
+
+Cinco avisos informados por el CI, corregidos en F3.1 sin cambiar el comportamiento:
+
+- `MacShell/assets/open-path.sh`: el `cd` al directorio del AppImage lleva `|| true` explícito.
+- `hypr-macshell/scripts/macshell-gaming.sh`: directiva `# shellcheck source=/dev/null` sobre el
+  `source` del archivo de estado.
+- `install.sh`, `macshell-setwall.sh` y `macshell-wallpaper.sh`: las variables `i` de bucles que no
+  se usaban pasan a `_`; en `install.sh` también sale de la declaración `local`. Al corregir una,
+  shellcheck destapó el mismo patrón en otra línea de `macshell-setwall.sh`.
+
+**Motivo:** el CI los informaba sin bloquear. **Riesgo:** bajo; son líneas sueltas con el mismo
+significado. Si upstream las reescribe, comprobar el recuento con
+`bash .github/ci/check-shell.sh` y reaplicarlas solo si vuelven a aparecer.
+
+## 6. Reglas al reaplicar
 
 1. La sincronización se hace en una rama `sync/upstream-<versión>` y se mergea con **merge commit**,
    no con squash, para conservar el ancestro común.

@@ -967,7 +967,7 @@ diagnose_log() { # diagnose_log <log text>
 # driver) used to be invisible here: the installer printed "started" and the shell was already dead.
 start_and_verify() {
     have qs || return 1
-    local log before=0 i up=0 gone=0 t
+    local log before=0 up=0 gone=0 t
     log=$(start_log); mkdir -p "$(dirname "$log")" 2>/dev/null || true
     if [ -f "$log" ]; then before=$(wc -c <"$log" | tr -d ' '); fi
     if have setsid; then setsid nohup sh "$LINK_DIR/macshell-start" >/dev/null 2>&1 &
@@ -975,7 +975,7 @@ start_and_verify() {
     fi
     if [ "$NO_VERIFY" = 1 ]; then ok "started"; return 0; fi
     say "  starting MacShell (waiting a few seconds to see that it stays up) ..."
-    for i in $(seq 1 50); do
+    for _ in $(seq 1 50); do
         sleep 0.5
         if shell_running; then up=$((up + 1)); gone=0; else up=0; gone=$((gone + 1)); fi
         [ "$up" -ge 12 ] && break                      # alive for 6 seconds in a row
