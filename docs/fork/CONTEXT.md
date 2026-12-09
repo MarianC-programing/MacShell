@@ -21,11 +21,11 @@ Estructura del repositorio: `MacShell/` (shell de Quickshell), `MacLock/`, `MacG
 | Rama | Dónde | Qué es |
 | --- | --- | --- |
 | `main` | fork | Igual que upstream 0.5.3 más el CI (`1d30c6c`). Protegida. **Rama por defecto desde el 2026-12-09.** |
-| `feature/debian-13-compat` | fork y local | Soporte Debian 13 sobre upstream 0.5.3 (`dab01a0` en el fork, más dos commits locales con los mapeos apt y la evidencia de F1.2). Base del PR #63. |
+| `feature/debian-13-compat` | fork y local | Soporte Debian 13 sobre 0.5.3: `dab01a0` más los mapeos apt y la evidencia de F1.2, con un merge de `main`. Publicada; PR #3. Base del PR #63. |
 | `debian-support` | fork | Rama vieja; ya no es la default. |
 | `debian-13-support` | fork | Rama vieja del PR #9, ya cerrado. |
 | `backup/debian-wip-2026-12-06` | solo local | Respaldo del trabajo sin commitear de antes del rebase (`f2b2a89`). |
-| `docs/fork-plan` | solo local | Esta carpeta de planificación. |
+| `docs/fork-plan` | fork y local | Planificación del fork y `AGENTS.md`. Publicada; PR #2. |
 
 ## Pull requests
 
@@ -78,8 +78,8 @@ Ajustes de merge del fork: merge commit, squash y rebase permitidos. `delete_bra
   MacLock, el alias de fuente, los sonidos, `libgl1-mesa-dri`, `pkexec` y `python3-numpy`; sin
   autostart ni timer. No prueba Quickshell/Hyprland de backports, PAM, `MacInstaller`/`MacGreeter`
   ni la sesión real: eso sigue en F4.
-- La rama tiene dos commits más que `dab01a0` (mapeos apt y evidencia en `docs/DEBIAN.md`), aún
-  sin push ni PR (F1.1).
+- La rama se publicó el 2026-12-09 (dos commits más un merge de `main`) y la PR #3 tiene los 6
+  checks en verde. Sin merge todavía (F1.1).
 
 ## Bluetooth
 

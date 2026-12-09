@@ -45,6 +45,9 @@ Fórmulas de autorización: `Autorizo push y PR de la rama <rama>` y
 
 - El token de `gh` no tiene el scope `workflow`: un push que toque `.github/workflows/` puede
   rechazarse hasta ampliarlo con `gh auth refresh -s workflow` (necesario para F2.2).
+- `gh` resuelve el repositorio desde `origin`, que apunta al upstream `0-ss/MacShell`. Para ver o
+  crear PR del fork hay que pasar `--repo MarianC-programing/MacShell`; el remoto `fork` es el del
+  fork.
 - `shellcheck`, `qmllint` y `qmlformat` no están instalados: se usan por Docker.
 - Docker disponible. `gh`, Python 3.13 y Node están instalados.
 - La copia instalada en `~/.config/quickshell/MacShell` tiene cambios manuales y archivos `.bak`.
@@ -113,12 +116,12 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
   PR, sin force-push ni borrado; `enforce_admins` desactivado. El historial lineal ya no se exige
   (D2, 2026-12-09), así que los merge commits están permitidos.
 - Upstream sin commits nuevos (`main..origin/main` = 0).
-- `feature/debian-13-compat` = `dab01a0` en el fork, más dos commits locales (mapeos apt y evidencia
-  de F1.2) aún sin push. Aún no está en `main` (F1.1 pendiente).
+- `feature/debian-13-compat` = `dab01a0` + dos commits + merge de `main`, publicada en el fork;
+  PR #3 con los 6 checks en verde, sin merge (F1.1).
 - Rama por defecto del fork: `main` (D1, 2026-12-09).
 - Issues deshabilitados (F0.5). `delete_branch_on_merge` desactivado (F0.4).
 - PR #1 (CI) mergeado. PR upstream #63 abierto, fuera de alcance.
-- Rama de planificación actual: `docs/fork-plan` (local, aún sin push ni PR).
+- `docs/fork-plan` publicada con PR #2 (6 checks en verde); `AGENTS.md` va en ella.
 - Sin verificar: sesión completa en Hyprland real (F4), `MacInstaller`/`MacGreeter` con Qt 6.8,
   aspecto visual del shim, Ubuntu. El instalador sí pasó F1.2 en contenedor `debian:trixie`.
 
