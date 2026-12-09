@@ -13,7 +13,7 @@ Lee `docs/fork/` en este orden:
 | --- | --- |
 | `docs/fork/CONTEXT.md` | Estado verificado del fork, upstream y entorno (fecha en el archivo). |
 | `docs/fork/PLAN.md` | Fases F0–F6, tareas y criterios de aceptación. |
-| `docs/fork/DECISIONS.md` | Decisiones tomadas y pendientes (D4, D6, D7, D9, D10). |
+| `docs/fork/DECISIONS.md` | Decisiones tomadas y pendientes (D4, D7, D9). |
 | `docs/fork/WORKFLOW.md` | Ramas, PR, CI, autorizaciones y sincronización con upstream. |
 
 `CONTEXT.md` es una foto con fecha: comprueba `git`/`gh` antes de confiar en ella y actualízala si
@@ -112,17 +112,18 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 
 ## Estado del fork (verificado 2026-12-09)
 
-- `main` del fork = `ed9c420` (upstream 0.5.3 + CI + soporte Debian 13, squash de la PR #3).
-  Protegida: 6 checks, rama al día, solo por PR, sin force-push ni borrado; `enforce_admins`
-  desactivado. El historial lineal ya no se exige (D2, 2026-12-09), así que los merge commits están
-  permitidos.
+- `main` contiene upstream 0.5.3 + CI (`1d30c6c`) + soporte Debian 13 (`ed9c420`, PR #3) +
+  planificación (`2aefab7`, PR #2). Protegida: 6 checks, rama al día, solo por PR, sin force-push
+  ni borrado, `enforce_admins` activo (D10). El historial lineal ya no se exige (D2), así que los
+  merge commits están permitidos.
 - Upstream sin commits nuevos (`main..origin/main` = 0).
+- **F0 completo:** ramas viejas borradas (D6), `delete_branch_on_merge` activo (F0.4) e issues
+  activos con etiquetas de tipo, área, prioridad y riesgo (F0.5).
 - `feature/debian-13-compat` mergeada en `main` como `ed9c420` (squash, PR #3); la rama sigue en el
   fork. F1.1 hecha.
 - Rama por defecto del fork: `main` (D1, 2026-12-09).
-- Issues deshabilitados (F0.5). `delete_branch_on_merge` desactivado (F0.4).
-- PR #1 (CI) mergeado. PR upstream #63 abierto, fuera de alcance.
-- `docs/fork-plan` publicada con PR #2 (6 checks en verde); `AGENTS.md` va en ella.
+- PR #1 (CI), #2 (planificación) y #3 (Debian 13) mergeadas. PR upstream #63 abierto, fuera de
+  alcance.
 - Sin verificar: sesión completa en Hyprland real (F4), `MacInstaller`/`MacGreeter` con Qt 6.8,
   aspecto visual del shim, Ubuntu. El instalador sí pasó F1.2 en contenedor `debian:trixie`.
 

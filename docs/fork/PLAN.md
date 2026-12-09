@@ -20,7 +20,7 @@ F0 Ordenar el fork
 
 ## F0. Ordenar el fork
 
-Riesgo bajo. Depende de las decisiones D1, D2 y D6 de [DECISIONS.md](DECISIONS.md).
+Riesgo bajo. Decisiones D1, D2 y D6 tomadas y aplicadas.
 
 | Tarea | Criterio de aceptación |
 | --- | --- |
@@ -30,8 +30,9 @@ Riesgo bajo. Depende de las decisiones D1, D2 y D6 de [DECISIONS.md](DECISIONS.m
 | F0.4 Activar `delete_branch_on_merge` | Las ramas mergeadas desaparecen solas. |
 | F0.5 Comprobar si los issues están habilitados y crear etiquetas | Existen etiquetas de tipo, área, prioridad y riesgo. Si los issues están apagados, se activan. |
 
-Estado 2026-12-09: F0.1 y F0.2 aplicados (rama por defecto `main`; historial lineal ya no se exige).
-F0.3–F0.5 pendientes.
+Estado 2026-12-09: **F0 completo.** F0.1 y F0.2 aplicados (rama por defecto `main`; historial lineal
+ya no se exige). F0.3: ramas viejas comparadas y borradas (D6). F0.4 y F0.5: `delete_branch_on_merge`
+activo e issues activados con 18 etiquetas de tipo, área, prioridad y riesgo.
 
 ## F1. Integrar Debian 13 en `main`
 
@@ -114,5 +115,5 @@ Cada uno solo entra si la usuaria lo confirma.
 | `install.sh` cambia mucho en upstream y los parches chocan | Parche acotado (F1.3), lista de parches (F2.3) y aviso de cambios (F2.2). |
 | El CI da falsa seguridad | Está declarado qué cubre y qué no. Ninguna fase afirma comportamiento en pantalla sin F4. |
 | Una sincronización sobrescribe cambios locales de la instalación | Respaldar `~/.config/quickshell/MacShell` antes de actualizar. |
-| La protección de `main` bloquea el trabajo | `enforce_admins` desactivado y D2 resuelta en F0. |
+| La protección de `main` bloquea el trabajo | El flujo por PR está probado y los checks tardan minutos; una urgencia sigue el mismo camino (D2 y D10). |
 | Dependabot abre PR que rompen el CI | Cada uno pasa por los mismos checks y se mergea con autorización. |
