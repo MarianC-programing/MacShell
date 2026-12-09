@@ -44,16 +44,16 @@ Workflow `.github/workflows/ci.yml`, scripts en `.github/ci/`. Corre en cada PR 
 | --- | --- | --- |
 | shell | `bash -n` y shellcheck (error) | 28 scripts, 5 avisos de shellcheck (no bloquean) |
 | data | Lua, Python, idiomas (sintaxis y claves duplicadas) | pyflakes con 3 avisos (no bloquean) |
-| qml | `qmlformat` parsea todos los `.qml` | 71 archivos; `qmllint` informa 3 líneas de error (no bloquea) |
-| apt-packages | Los paquetes de `APT_QT_PKGS` existen en Debian 13 | Se salta en `main`: el array solo existe en `feature/debian-13-compat` |
-| secrets | gitleaks sobre todo el historial | Sin hallazgos (127 commits) |
+| qml | `qmlformat` parsea todos los `.qml` | 72 archivos; `qmllint` informa 3 líneas de error (no bloquea) |
+| apt-packages | Los paquetes de `APT_QT_PKGS` existen en Debian 13 | 12 paquetes; corre en `main` desde F1.1 |
+| secrets | gitleaks sobre todo el historial | Sin hallazgos (162 commits) |
 | workflows | actionlint | Limpio |
 
 Hallazgos informativos del CI en `main`:
 
 - Shader `MacLock/ripple.frag` sin `.qsb` compilado.
 - `MacShell/liquidglass-fixed.frag.qsb` sin fuente.
-- `.pyc` versionado: `MacLock/__pycache__/spotify-canvas.cpython-314.pyc`.
+- `.pyc` versionado: eliminado en F3.3; `.gitignore` excluye `__pycache__/` y `*.pyc`.
 
 ## Protección de `main` (fork)
 

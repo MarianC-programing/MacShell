@@ -12,7 +12,7 @@ for f in $(files '*.lua'); do luac5.4 -p "$f" || { echo "lua syntax error: $f"; 
 gate "Lua syntax ($(files '*.lua' | wc -l) files)" "$bad"
 
 bad=0
-# ast.parse checks syntax without writing .pyc files (some are tracked in this repo).
+# ast.parse checks syntax without writing .pyc files.
 for f in $(files '*.py'); do
     python3 -c 'import ast, sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1])' "$f" || { echo "python syntax error: $f"; bad=1; }
 done

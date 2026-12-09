@@ -1,6 +1,6 @@
 # Parches del fork frente a upstream
 
-Base upstream: `0.5.3` (`a4144b3`). `main` del fork al escribir esto: `bc0f591` (2026-12-09).
+Base upstream: `0.5.3` (`a4144b3`). Última merge en `main` al escribir esto: `880a7c0` (2026-12-09).
 Este archivo sirve para decidir qué conservar cuando una sincronización con upstream toque los
 mismos archivos. El procedimiento está en [WORKFLOW.md](WORKFLOW.md).
 
@@ -19,6 +19,7 @@ git log --oneline origin/main..fork/main
 | CI del fork | `.github/ci/`, `.github/workflows/ci.yml`, `.github/dependabot.yml` | Proteger `main` y detectar roturas de shell, datos, QML, paquetes apt, secretos y workflows | Bajo, salvo que upstream añada su propio CI |
 | Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, una línea de `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
 | Planificación | `docs/fork/`, `AGENTS.md` | Estado, decisiones, flujo de trabajo e instrucciones para agentes | Ninguno, salvo que upstream cree los mismos archivos |
+| Limpieza | `.gitignore`, una línea de `install.sh` | No versionar bytecode ni copiar archivos de desarrollo a la configuración instalada | Bajo |
 
 ## 1. CI del fork
 
@@ -80,7 +81,17 @@ fork. No afectan a la ejecución de MacShell. **Al sincronizar:** no se reemplaz
 upstream; si upstream crea un `AGENTS.md`, se fusiona el contenido útil y se conserva el flujo del
 fork.
 
-## 4. Reglas al reaplicar
+## 4. Limpieza del repositorio
+
+- `.gitignore` (nuevo): excluye `__pycache__/` y `*.pyc`.
+- `install.sh`: añade `.gitignore` a `EXCLUDES`, para que no acabe en
+  `~/.config/quickshell/MacShell`.
+
+**Motivo:** el repositorio tenía un `.pyc` versionado y el instalador copiaba cualquier archivo de
+desarrollo que no estuviera en `EXCLUDES`. **Riesgo:** bajo; solo hay que conservar `.gitignore` en
+la lista de exclusiones si upstream reescribe esa línea.
+
+## 5. Reglas al reaplicar
 
 1. La sincronización se hace en una rama `sync/upstream-<versión>` y se mergea con **merge commit**,
    no con squash, para conservar el ancestro común.

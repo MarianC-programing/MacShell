@@ -79,6 +79,10 @@ Riesgo bajo. Cada tarea es independiente.
 | F3.5 Descartar los 3 avisos de pyflakes | Corregidos o justificados. |
 | F3.6 Checks de PR: plantilla y CODEOWNERS | Plantilla de PR con declaración de pruebas y limitaciones. |
 
+Estado 2026-12-09: F3.3 hecha. El `.pyc` salió del índice, `.gitignore` excluye `__pycache__/` y
+`*.pyc`, y el instalador ya no copia `.gitignore` a la configuración. F3.1, F3.2, F3.4, F3.5 y F3.6
+pendientes.
+
 ## F4. Verificación en Hyprland real
 
 Es manual y la hace la usuaria en su máquina Debian 13. Sin esto no se afirma que algo funciona
