@@ -109,7 +109,7 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 - Autor: `Marian Barba <marianbarba1208@gmail.com>`.
 - Archivos ejecutables conservan el modo `100755`; revisar `git diff --summary` antes de commitear.
 - La descripción de cada PR incluye qué cambia y por qué, cómo se verificó y las limitaciones.
-- No hay `.gitignore` en la raíz todavía. Evitar añadir `.pyc` (hay uno versionado; tarea F3.3).
+- El `.gitignore` excluye `__pycache__/` y `*.pyc`; no versionar bytecode (F3.3).
 
 ## Estado del fork (verificado 2026-12-09)
 
@@ -134,8 +134,7 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 - Sincronizar con upstream necesita merge commit; el historial lineal ya no se exige (D2), pero no
   se rebasa `main` ni se hace force-push.
 - `APT_QT_PKGS` y `compat/` están en `main` desde F1.1; `check-apt.sh` ya no se salta.
-- Hay shaders sin `.qsb`, un `.qsb` sin fuente y un `.pyc` versionado: no borrar sin comprobar
-  referencias (F3.2, F3.3).
+- Hay shaders sin `.qsb` y un `.qsb` sin fuente: no borrar sin comprobar referencias (F3.2).
 - El modo de redimensionar `SUPER + R` vive solo en el `hyprland.lua` de la usuaria, sin probar en
   sesión ni versionar (F5.1).
 - El arreglo de Bluetooth (`rfkill unblock` antes de `bluetoothctl power on`) ya está en upstream.
