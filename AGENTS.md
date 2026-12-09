@@ -57,7 +57,7 @@ Fórmulas de autorización: `Autorizo push y PR de la rama <rama>` y
 
 No hay build system ni tests unitarios. El CI tiene 6 jobs (`.github/workflows/ci.yml`, scripts en
 `.github/ci/`): `shell`, `data`, `qml`, `apt-packages`, `secrets`, `workflows`. El job
-`apt-packages` se salta en `main` mientras `APT_QT_PKGS` solo exista en `feature/debian-13-compat`.
+`apt-packages` verifica los 12 paquetes Qt en trixie y ya corre también en `main`.
 
 Reproducir el CI en local, desde la raíz:
 
@@ -91,7 +91,7 @@ según la lista F4 de `PLAN.md` y el resultado se anota en la PR.
 | `MacGreeter/` | Pantalla de login (greetd) basada en MacLock. |
 | `MacInstaller/` | Instalador gráfico. |
 | `hypr-macshell/` | Scripts (Game Mode, fondos, sonidos) y configuración de sesión Hyprland. |
-| `compat/` | Shims del fork; hoy solo en `feature/debian-13-compat`. |
+| `compat/` | Shims del fork; `qt-6.8/RectangularShadow.qml` está en `main` desde F1.1. |
 | `install.sh` | Instalador/actualizador (~2.200 líneas, Bash; pacman/dnf/apt). |
 | `.github/` | Workflow y scripts del CI. |
 | `docs/fork/` | Planificación del fork. |
@@ -112,12 +112,13 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 
 ## Estado del fork (verificado 2026-12-09)
 
-- `main` del fork = `1d30c6c` (= upstream 0.5.3 + CI). Protegida: 6 checks, rama al día, solo por
-  PR, sin force-push ni borrado; `enforce_admins` desactivado. El historial lineal ya no se exige
-  (D2, 2026-12-09), así que los merge commits están permitidos.
+- `main` del fork = `ed9c420` (upstream 0.5.3 + CI + soporte Debian 13, squash de la PR #3).
+  Protegida: 6 checks, rama al día, solo por PR, sin force-push ni borrado; `enforce_admins`
+  desactivado. El historial lineal ya no se exige (D2, 2026-12-09), así que los merge commits están
+  permitidos.
 - Upstream sin commits nuevos (`main..origin/main` = 0).
-- `feature/debian-13-compat` = `dab01a0` + dos commits + merge de `main`, publicada en el fork;
-  PR #3 con los 6 checks en verde, sin merge (F1.1).
+- `feature/debian-13-compat` mergeada en `main` como `ed9c420` (squash, PR #3); la rama sigue en el
+  fork. F1.1 hecha.
 - Rama por defecto del fork: `main` (D1, 2026-12-09).
 - Issues deshabilitados (F0.5). `delete_branch_on_merge` desactivado (F0.4).
 - PR #1 (CI) mergeado. PR upstream #63 abierto, fuera de alcance.
@@ -130,7 +131,7 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 - `install.sh` cambia mucho en upstream: el parche de Debian debe quedar acotado (F1.3).
 - Sincronizar con upstream necesita merge commit; el historial lineal ya no se exige (D2), pero no
   se rebasa `main` ni se hace force-push.
-- `APT_QT_PKGS` solo existe en `feature/debian-13-compat`; por eso `check-apt.sh` se salta en `main`.
+- `APT_QT_PKGS` y `compat/` están en `main` desde F1.1; `check-apt.sh` ya no se salta.
 - Hay shaders sin `.qsb`, un `.qsb` sin fuente y un `.pyc` versionado: no borrar sin comprobar
   referencias (F3.2, F3.3).
 - El modo de redimensionar `SUPER + R` vive solo en el `hyprland.lua` de la usuaria, sin probar en

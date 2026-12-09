@@ -47,10 +47,10 @@ Estado 2026-12-09: F1.2 hecha. `install.sh` corrió hasta el final en un contene
 limpio (usuario no root con sudo, `--yes --no-services --no-autostart --no-start --no-gui
 --no-verify`, sin iniciar servicios): exit 0 y 26 comprobaciones en verde (12 paquetes Qt, shim,
 alias de fuente, sonidos, `libgl1-mesa-dri`, `pkexec`, `python3-numpy`, sin autostart ni timer). La
-prueba encontró y corrigió los mapeos apt de `mesa`, `polkit` y `python-numpy`; los dos commits
-están en `feature/debian-13-compat`. La PR #3 está abierta con los 6 checks en verde, sin merge. No
-cubre Quickshell/Hyprland de backports, PAM ni la sesión real: quedan en F4. F1.1 pendiente de
-merge; F1.3 pendiente.
+prueba encontró y corrigió los mapeos apt de `mesa`, `polkit` y `python-numpy`. F1.1 mergeada con
+squash en `main` (`ed9c420`, PR #3) con los 6 checks en verde; `apt-packages` ya corre en `main`.
+No cubre Quickshell/Hyprland de backports, PAM ni la sesión real: quedan en F4. F1.3 se revisa en
+cada sincronización con upstream; en esta PR el parche quedó en las funciones de compatibilidad.
 
 ## F2. Mantener el fork al día con upstream
 
