@@ -1,0 +1,108 @@
+# Plan
+
+Objetivo: el fork es el repositorio principal de trabajo, está al día con upstream, incluye el
+soporte Debian 13 y tiene un CI que protege `main`. Upstream queda fuera de alcance.
+
+Cada tarea pasa por el flujo de [WORKFLOW.md](WORKFLOW.md): rama, PR, CI en verde y autorización
+explícita antes del merge. Los números de tarea sirven como referencia; los issues aún no están creados.
+
+## Orden
+
+```text
+F0 Ordenar el fork
+  -> F1 Integrar Debian 13 en main
+       -> F2 Mantener el fork al día con upstream
+       -> F3 Calidad y CI (puede avanzar en paralelo con F2)
+            -> F4 Verificación en Hyprland real
+                 -> F5 Cambios propios (opcionales)
+                      -> F6 Versiones y documentación
+```
+
+## F0. Ordenar el fork
+
+Riesgo bajo. Depende de las decisiones D1, D2 y D6 de [DECISIONS.md](DECISIONS.md).
+
+| Tarea | Criterio de aceptación |
+| --- | --- |
+| F0.1 Cambiar la rama por defecto a `main` | `gh repo view` muestra `main` como default. Los PR nuevos apuntan a `main` sin indicarlo. |
+| F0.2 Resolver la regla de historial lineal (D2) | La configuración elegida está aplicada y documentada, y se puede traer upstream sin romper la protección. |
+| F0.3 Borrar ramas viejas `debian-support` y `debian-13-support` (D6) | Solo tras confirmar que su contenido está cubierto por `feature/debian-13-compat`. Se compara el diff antes de borrar. |
+| F0.4 Activar `delete_branch_on_merge` | Las ramas mergeadas desaparecen solas. |
+| F0.5 Comprobar si los issues están habilitados y crear etiquetas | Existen etiquetas de tipo, área, prioridad y riesgo. Si los issues están apagados, se activan. |
+
+## F1. Integrar Debian 13 en `main`
+
+Riesgo medio: toca `install.sh`, que upstream reescribe con frecuencia.
+
+| Tarea | Criterio de aceptación |
+| --- | --- |
+| F1.1 PR dentro del fork: `feature/debian-13-compat` hacia `main` | CI en verde. El job `apt-packages` deja de saltarse y verifica los 12 paquetes en trixie. |
+| F1.2 Prueba del instalador en contenedor `debian:trixie` | `install.sh` corre hasta el final en una instalación limpia (sin servicios ni autoarranque, a definir tras leer los flags), o se documenta con precisión qué parte no se puede probar en un contenedor. |
+| F1.3 Mantener el parche pequeño | Los cambios en `install.sh` quedan acotados a las funciones de compatibilidad, para que los conflictos futuros con upstream sean pocos. |
+
+Evidencia pendiente: hoy solo se ejecutó `bash -n` sobre el `install.sh` rebasado.
+
+## F2. Mantener el fork al día con upstream
+
+Depende de D2. Detalle del procedimiento en [WORKFLOW.md](WORKFLOW.md).
+
+| Tarea | Criterio de aceptación |
+| --- | --- |
+| F2.1 Procedimiento de sincronización documentado y probado una vez | Se trae un cambio real (o una rama de prueba) de upstream sin perder el ancestro común, sin force-push y con el CI en verde. |
+| F2.2 Aviso automático de cambios nuevos en upstream | Un workflow programado abre un issue cuando upstream tiene commits que el fork no tiene. Solo permiso `issues: write`, sin acceso a código. Acciones fijadas por SHA. |
+| F2.3 Lista de parches propios | `docs/fork/PATCHES.md` enumera cada diferencia con upstream y su motivo, para decidir qué reaplicar si hay conflicto. |
+
+## F3. Calidad y CI
+
+Riesgo bajo. Cada tarea es independiente.
+
+| Tarea | Criterio de aceptación |
+| --- | --- |
+| F3.1 Reducir los 5 avisos de shellcheck | Se corrigen solo los que sean claros. Los demás se justifican en el PR. Ningún cambio de comportamiento. |
+| F3.2 Revisar los dos shaders | Se confirma si `ripple.frag` necesita `.qsb` y si `liquidglass-fixed.frag.qsb` se usa. No se borra nada sin comprobar las referencias en el QML. |
+| F3.3 `.pyc` versionado | Se quita del índice y se añade `__pycache__/` y `*.pyc` a `.gitignore`. |
+| F3.4 `qmllint` con base de referencia | Se fija el número actual como tope: el CI falla si sube. Si hay stubs razonables de Quickshell, se evalúan para resolver los imports. |
+| F3.5 Descartar los 3 avisos de pyflakes | Corregidos o justificados. |
+| F3.6 Checks de PR: plantilla y CODEOWNERS | Plantilla de PR con declaración de pruebas y limitaciones. |
+
+## F4. Verificación en Hyprland real
+
+Es manual y la hace la usuaria en su máquina Debian 13. Sin esto no se afirma que algo funciona
+en pantalla.
+
+Lista a ejecutar tras integrar F1 y antes de cualquier release del fork:
+
+1. Respaldar `~/.config/quickshell/MacShell` y `hyprland.lua`.
+2. Actualizar con el instalador del fork.
+3. Comprobar: barra, dock (sombras del shim), pantalla de bloqueo, centro de control, selector de
+   idioma, fondos dinámicos, captura de pantalla, atajos.
+4. Bluetooth: encender y apagar desde la barra con el adaptador bloqueado por `rfkill`.
+5. Probar `MacInstaller` y `MacGreeter` con Qt 6.8, que hoy no están verificados.
+6. Registrar el resultado y las diferencias visuales frente a Qt 6.9 en `docs/DEBIAN.md`.
+
+## F5. Cambios propios (opcionales)
+
+Cada uno solo entra si la usuaria lo confirma.
+
+| Tarea | Notas |
+| --- | --- |
+| F5.1 Modo de redimensionar (`SUPER + R`) | Hoy vive solo en su `hyprland.lua` y su sintaxis no se probó en sesión. Primero probarlo en su máquina; después decidir si va al repositorio como módulo opcional (por ejemplo junto a `macshell.lua`) o se queda como configuración personal. |
+| F5.2 Comprobar el arreglo de Bluetooth tras actualizar | Verificar que la versión de upstream reemplaza el parche manual sin regresiones. No requiere código. |
+
+## F6. Versiones y documentación
+
+| Tarea | Criterio de aceptación |
+| --- | --- |
+| F6.1 Esquema de versiones del fork (D4) | Etiquetas coherentes con upstream, por ejemplo `0.5.3-debian.1`. |
+| F6.2 `CHANGELOG` del fork | Lista de las diferencias con cada versión de upstream. |
+| F6.3 README del fork | Sección breve que dice qué añade el fork y cómo instalarlo en Debian 13. |
+
+## Riesgos
+
+| Riesgo | Mitigación |
+| --- | --- |
+| `install.sh` cambia mucho en upstream y los parches chocan | Parche acotado (F1.3), lista de parches (F2.3) y aviso de cambios (F2.2). |
+| El CI da falsa seguridad | Está declarado qué cubre y qué no. Ninguna fase afirma comportamiento en pantalla sin F4. |
+| Una sincronización sobrescribe cambios locales de la instalación | Respaldar `~/.config/quickshell/MacShell` antes de actualizar. |
+| La protección de `main` bloquea el trabajo | `enforce_admins` desactivado y D2 resuelta en F0. |
+| Dependabot abre PR que rompen el CI | Cada uno pasa por los mismos checks y se mergea con autorización. |
