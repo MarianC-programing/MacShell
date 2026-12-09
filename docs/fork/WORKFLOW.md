@@ -1,0 +1,108 @@
+# Flujo de trabajo del fork
+
+Adaptado del proceso general de la usuaria (`PLAN-MODE-OCTOPUS`) a un fork de un proyecto
+Bash, QML y Lua. Se omiten las partes de JavaScript (pnpm, Husky) y el seguimiento en Trello es opcional.
+
+## Reglas no negociables
+
+1. Nunca se trabaja directamente sobre `main`. Está protegida y exige PR con los 6 checks.
+2. Todo `push` de commits nuevos va con su pull request: si la rama no tiene PR, se abre en el mismo paso.
+3. Nada se mergea sin autorización explícita posterior a revisar la PR y con el CI en verde.
+4. Nunca `git push --force`, `git reset --hard` ni `--no-verify` sin autorización explícita y justificada.
+5. No se escriben secretos en el repositorio. El CI escanea el historial con gitleaks.
+6. Se usa filesystem para leer y escribir archivos del proyecto.
+7. Lo que no se ejecutó no se afirma como probado. Las PR declaran sus limitaciones.
+
+Fórmulas de autorización, por ejemplo: `Autorizo push y PR de la rama ci/algo` y
+`Autorizo merge de la PR #N`.
+
+## Ramas y commits
+
+- Nombre de rama: `<tipo>/<descripcion-corta>`, con tipo `feat`, `fix`, `ci`, `docs`, `chore` o `sync`.
+- Siempre desde el `main` del fork actualizado.
+- Commits pequeños y atómicos, con mensaje en inglés (como el resto del repositorio) en modo imperativo.
+- Autor de los commits: `Marian Barba <marianbarba1208@gmail.com>`.
+- Los archivos ejecutables conservan su modo (`100755`). El editor puede quitar el bit: se revisa con
+  `git diff --summary` antes de commitear.
+
+## Publicar
+
+`git push` por SSH falla en el shell de trabajo. Se usa HTTPS con el token de `gh`, solo por comando:
+
+```bash
+git -c credential.helper='!gh auth git-credential' push \
+  https://github.com/MarianC-programing/MacShell.git <rama>
+
+gh pr create --repo MarianC-programing/MacShell --base main --head <rama> \
+  --title "<titulo>" --body-file <archivo>.md
+```
+
+La descripción de la PR incluye: qué cambia y por qué, cómo se verificó, y las limitaciones sin maquillar.
+
+## Verificar antes de abrir la PR
+
+El CI hace lo mismo en GitHub, pero conviene correrlo antes. Los scripts viven en `.github/ci/` y no
+escriben en el árbol de trabajo. Desde la raíz del repositorio:
+
+```bash
+cat > /tmp/run-ci.sh <<'EOF'
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq >/dev/null 2>&1
+apt-get install -y -qq --no-install-recommends shellcheck lua5.4 python3 python3-pyflakes \
+  nodejs qt6-declarative-dev-tools git ca-certificates >/dev/null 2>&1
+cd /w
+for s in shell data qml apt; do echo "######## check-$s"; bash .github/ci/check-$s.sh; echo "-> exit $?"; done
+EOF
+docker run --rm -v "$PWD:/w" -v /tmp/run-ci.sh:/run-ci.sh debian:trixie bash /run-ci.sh
+```
+
+Para validar los workflows: `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667`.
+
+Los cambios de comportamiento (QML, Hyprland, instalador) no los cubre el CI. Se prueban a mano
+según la lista de F4 en [PLAN.md](PLAN.md) y el resultado se anota en la PR.
+
+## CI
+
+Seis jobs, todos obligatorios: `shell`, `data`, `qml`, `apt-packages`, `secrets` y `workflows`.
+Los avisos informativos (shellcheck, pyflakes, `qmllint`, shaders, `.pyc`) no bloquean, pero se
+revisan en el resumen de cada ejecución. Las acciones y las imágenes de Docker están fijadas por SHA
+o digest. Dependabot propone las actualizaciones de las acciones.
+
+## Traer cambios de upstream
+
+Pendiente de la decisión D2 de [DECISIONS.md](DECISIONS.md). Procedimiento recomendado (requiere
+permitir merge commits en `main`):
+
+```bash
+# 1. Actualizar las copias locales
+git fetch origin
+git -c credential.helper='!gh auth git-credential' fetch \
+  https://github.com/MarianC-programing/MacShell.git main:refs/remotes/fork/main
+git switch main && git merge --ff-only fork/main
+
+# 2. ¿Hay algo nuevo?
+git rev-list --count main..origin/main      # 0 = nada que traer
+
+# 3. Rama de sincronización y merge (con commit de merge, sin rebase)
+git switch -c sync/upstream-<version> main
+git merge origin/main                        # resolver conflictos conservando los parches del fork
+
+# 4. Verificar (ver arriba), publicar y abrir la PR hacia main del fork
+```
+
+La PR de sincronización se mergea con **merge commit**, no con squash: así los commits de upstream
+quedan como ancestros de `main` y la siguiente sincronización solo trae lo nuevo. Un squash perdería
+ese ancestro y cada sincronización volvería a chocar con los mismos cambios.
+
+Si hay conflictos, se resuelven a favor de upstream salvo en las líneas que figuran en `PATCHES.md`
+(tarea F2.3). Después de una sincronización se reejecutan F1.2 (instalador en contenedor) y,
+antes de un release, F4.
+
+Alternativa descartada: rebasar los parches sobre upstream. Obliga a reescribir `main`, y la
+protección prohíbe el force-push.
+
+## Actualizar la instalación local
+
+1. Respaldar `~/.config/quickshell/MacShell` y `hyprland.lua` (por ejemplo `cp -a` con fecha).
+2. Instalar desde el clon del fork, no desde upstream.
+3. Revisar el resultado con la lista de F4.
