@@ -1,8 +1,8 @@
 # Contexto del fork (estado verificado)
 
-Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, la prueba F1.2 y el
-merge de F1.1. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo marcado como
-"no verificado".
+Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D6, D10, la prueba F1.2
+y el merge de F1.1. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo marcado
+como "no verificado".
 
 ## Repositorios
 
@@ -22,16 +22,18 @@ Estructura del repositorio: `MacShell/` (shell de Quickshell), `MacLock/`, `MacG
 | --- | --- | --- |
 | `main` | fork | Upstream 0.5.3 más el CI (`1d30c6c`) y el soporte Debian 13 (`ed9c420`, squash de la PR #3). Protegida. **Rama por defecto desde el 2026-12-09.** |
 | `feature/debian-13-compat` | fork y local | Soporte Debian 13, mergeado en `main` como `ed9c420`. La rama sigue en el fork. Base del PR #63. |
-| `debian-support` | fork | Rama vieja; ya no es la default. |
-| `debian-13-support` | fork | Rama vieja del PR #9, ya cerrado. |
+| `debian-support` | solo local | Borrada del fork el 2026-12-09 (D6); salía de 0.2.0 y su parche Debian está superado. |
+| `debian-13-support` | solo local | Borrada del fork el 2026-12-09 (D6); mismo caso. La copia local tiene un commit más que el remoto. |
 | `backup/debian-wip-2026-12-06` | solo local | Respaldo del trabajo sin commitear de antes del rebase (`f2b2a89`). |
-| `docs/fork-plan` | fork y local | Planificación del fork y `AGENTS.md`. Publicada; PR #2. |
+| `docs/fork-plan` | fork y local | Planificación del fork y `AGENTS.md`. Mergeada en `main` como `2aefab7` (PR #2). |
 
 ## Pull requests
 
 - Upstream #9: cerrado, reemplazado por #63.
 - Upstream #63: abierto, `MERGEABLE`, sin comentarios ni revisiones. Fuera de alcance por ahora.
 - Fork #1: CI. Mergeado.
+- Fork #2: planificación y `AGENTS.md`. Mergeado con squash como `2aefab7`.
+- Fork #3: soporte Debian 13 (F1.1). Mergeado con squash como `ed9c420`.
 
 ## CI del fork
 
@@ -57,10 +59,14 @@ Hallazgos informativos del CI en `main`:
 
 Checks obligatorios: los 6 jobs, con la rama al día. Solo por PR (0 aprobaciones requeridas),
 conversaciones resueltas, sin force-push ni borrado. **El historial lineal ya no se exige**
-(D2, 2026-12-09), así que los merge commits están permitidos. `enforce_admins` sigue desactivado;
-D10 propone volver a activarlo.
+(D2, 2026-12-09), así que los merge commits están permitidos. **`enforce_admins` está activo**
+(D10, 2026-12-09): la protección también aplica a la cuenta dueña.
 
-Ajustes de merge del fork: merge commit, squash y rebase permitidos. `delete_branch_on_merge` desactivado.
+Ajustes de merge del fork: merge commit, squash y rebase permitidos. `delete_branch_on_merge`
+**activado** el 2026-12-09 (F0.4); las ramas mergeadas se borran solas.
+
+Issues **activados** el 2026-12-09 (F0.5), con 18 etiquetas propias: tipo (`type:`), área (`area:`),
+prioridad (`priority:`) y riesgo (`risk:`).
 
 ## Soporte Debian 13 (en `main` desde `ed9c420`)
 
