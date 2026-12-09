@@ -108,7 +108,8 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 - Commits pequeños y atómicos, mensaje en inglés e imperativo.
 - Autor: `Marian Barba <marianbarba1208@gmail.com>`.
 - Archivos ejecutables conservan el modo `100755`; revisar `git diff --summary` antes de commitear.
-- La descripción de cada PR incluye qué cambia y por qué, cómo se verificó y las limitaciones.
+- Cada PR usa `.github/pull_request_template.md`: qué cambia, por qué, cómo se verificó y
+  limitaciones. `CODEOWNERS` es informativo; el merge necesita la autorización explícita.
 - El `.gitignore` excluye `__pycache__/` y `*.pyc`; no versionar bytecode (F3.3).
 
 ## Estado del fork (verificado 2026-12-09)
