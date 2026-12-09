@@ -1,8 +1,8 @@
 # Contexto del fork (estado verificado)
 
-Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D6, D10, la prueba F1.2
-y el merge de F1.1. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo marcado
-como "no verificado".
+Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D6, D10, F1.1, F1.2 y la
+lista de parches (F2.3). Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo
+marcado como "no verificado".
 
 ## Repositorios
 

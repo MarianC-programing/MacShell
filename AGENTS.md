@@ -14,6 +14,7 @@ Lee `docs/fork/` en este orden:
 | `docs/fork/CONTEXT.md` | Estado verificado del fork, upstream y entorno (fecha en el archivo). |
 | `docs/fork/PLAN.md` | Fases F0–F6, tareas y criterios de aceptación. |
 | `docs/fork/DECISIONS.md` | Decisiones tomadas y pendientes (D4, D7, D9). |
+| `docs/fork/PATCHES.md` | Diferencias con upstream y qué conservar al sincronizar. |
 | `docs/fork/WORKFLOW.md` | Ramas, PR, CI, autorizaciones y sincronización con upstream. |
 
 `CONTEXT.md` es una foto con fecha: comprueba `git`/`gh` antes de confiar en ella y actualízala si
@@ -143,4 +144,4 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 
 - Cambio de estado verificado → actualizar `docs/fork/CONTEXT.md` con la fecha.
 - Cambio de plan o decisión → `docs/fork/PLAN.md` o `docs/fork/DECISIONS.md`.
-- Diferencias con upstream → `docs/fork/PATCHES.md` (F2.3; aún no existe).
+- Diferencias con upstream → `docs/fork/PATCHES.md`.

@@ -63,6 +63,9 @@ Depende de D2. Detalle del procedimiento en [WORKFLOW.md](WORKFLOW.md).
 | F2.2 Aviso automático de cambios nuevos en upstream | Un workflow programado abre un issue cuando upstream tiene commits que el fork no tiene. Solo permiso `issues: write`, sin acceso a código. Acciones fijadas por SHA. |
 | F2.3 Lista de parches propios | `docs/fork/PATCHES.md` enumera cada diferencia con upstream y su motivo, para decidir qué reaplicar si hay conflicto. |
 
+Estado 2026-12-09: F2.3 hecha (`PATCHES.md`, revisado contra `origin/main` = 0.5.3). F2.1 y F2.2
+pendientes.
+
 ## F3. Calidad y CI
 
 Riesgo bajo. Cada tarea es independiente.
