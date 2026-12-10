@@ -31,6 +31,9 @@ Todo `.github/` es nuevo respecto a upstream:
 - `ci/*.sh`: comprobaciones y resumen para GitHub Actions.
 - `dependabot.yml`: actualizaciones de las acciones fijadas.
 - `pull_request_template.md` y `CODEOWNERS`: plantilla de PR y responsable informativo.
+- `check-qml.sh`: `qmllint` no bloquea por warnings, pero el número de líneas `^Error:` no puede
+  pasar de 2 (F3.4). Los dos errores actuales son ids repetidos en componentes inline distintos (un
+  `Loader.sourceComponent` y dos `Repeater.delegate`), que qmllint no separa.
 
 **Motivo:** `main` solo se toca por PR; el CI demuestra que los scripts parsean, que los QML se
 parsean con Qt 6.8, que los paquetes apt existen en trixie, que no hay secretos en el historial y
