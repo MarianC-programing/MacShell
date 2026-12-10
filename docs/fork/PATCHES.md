@@ -19,7 +19,7 @@ git log --oneline origin/main..fork/main
 | CI y proceso | `.github/ci/`, `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.github/pull_request_template.md`, `.github/CODEOWNERS` | Proteger `main`, detectar roturas y declarar pruebas y limitaciones en cada PR | Bajo, salvo que upstream añada su propio CI |
 | Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, una línea de `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
 | Planificación | `docs/fork/`, `AGENTS.md` | Estado, decisiones, flujo de trabajo e instrucciones para agentes | Ninguno, salvo que upstream cree los mismos archivos |
-| Limpieza | `.gitignore`, una línea de `install.sh` | No versionar bytecode ni copiar archivos de desarrollo a la configuración instalada | Bajo |
+| Limpieza | `.gitignore`, una línea de `install.sh`, `MacLock/ripple.frag`, `MacShell/liquidglass-fixed.frag.qsb` | No versionar bytecode, no copiar archivos de desarrollo a la configuración instalada y quitar shaders sin referencias | Bajo |
 | Avisos de shellcheck | `install.sh`, `MacShell/assets/open-path.sh`, `hypr-macshell/scripts/macshell-gaming.sh`, `macshell-setwall.sh`, `macshell-wallpaper.sh` | Dejar shellcheck a 0 sin cambiar el comportamiento | Bajo |
 
 ## 1. CI del fork
@@ -88,10 +88,15 @@ fork.
 - `.gitignore` (nuevo): excluye `__pycache__/` y `*.pyc`.
 - `install.sh`: añade `.gitignore` a `EXCLUDES`, para que no acabe en
   `~/.config/quickshell/MacShell`.
+- `MacLock/ripple.frag`: eliminado. Ninguna QML lo carga (tampoco en la copia instalada) y el
+  instalador lo compilaba en cada ejecución.
+- `MacShell/liquidglass-fixed.frag.qsb`: eliminado. No tiene fuente ni referencias y no coincide con
+  el `liquidglass.frag.qsb` actual; era una compilación vieja de una variante descartada.
 
-**Motivo:** el repositorio tenía un `.pyc` versionado y el instalador copiaba cualquier archivo de
-desarrollo que no estuviera en `EXCLUDES`. **Riesgo:** bajo; solo hay que conservar `.gitignore` en
-la lista de exclusiones si upstream reescribe esa línea.
+**Motivo:** el repositorio tenía un `.pyc` versionado, copiaba cualquier archivo de desarrollo que
+no estuviera en `EXCLUDES` y arrastraba dos shaders muertos que el CI marcaba en cada ejecución.
+**Riesgo:** bajo. Si upstream modifica o empieza a usar esos shaders, el merge dará un conflicto de
+modificación/borrado: decidir entonces si se restauran desde el historial (`git show <commit>:ruta`).
 
 ## 5. Avisos de shellcheck
 
