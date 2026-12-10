@@ -24,8 +24,7 @@ Ruta local: `/home/marian01/src/MacShell/docs/fork/`
    `delete_branch_on_merge` activos, `enforce_admins` activo.
 3. F1 está completo: el soporte Debian 13 está en `main` y el job `apt-packages` corre en cada PR.
 4. F1.2 se probó en contenedor `debian:trixie`; la prueba en sesión real sigue pendiente (F4).
-5. F2.1, F2.3, F3 y F6 están hechos (etiqueta `0.5.3-debian.1` incluida); faltan F2.2 (scope
-   `workflow`), F4 (sesión real) y F5.
+5. F2, F3 y F6 están hechos (etiqueta `0.5.3-debian.1` incluida); faltan F4 (sesión real) y F5.
 
 ## Reglas permanentes
 

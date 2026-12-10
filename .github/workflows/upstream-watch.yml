@@ -1,0 +1,52 @@
+name: upstream-watch
+
+on:
+  schedule:
+    # Upstream has no release cadence; once a day is enough to notice new commits.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+# Least privilege: the job only opens an issue. It never checks out or runs repository code,
+# and it does not use any action that would need pinning.
+permissions:
+  issues: write
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: watch 0-ss/MacShell
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Open an issue when upstream is ahead
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          compare=$(curl -fsSL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/compare/main...0-ss:main")
+          ahead=$(jq -r '.ahead_by' <<<"$compare")
+          echo "upstream is ahead by $ahead commit(s)"
+          if [ "$ahead" -eq 0 ]; then
+            exit 0
+          fi
+          open=$(gh issue list --repo "$REPO" --state open --limit 100 \
+            --json title --jq '[.[] | select(.title == "Upstream has new commits")] | length')
+          if [ "$open" -ne 0 ]; then
+            echo "an open issue already tracks this"
+            exit 0
+          fi
+          {
+            printf 'Upstream **0-ss/MacShell** is ahead of this fork by **%s** commit(s).\n\n' "$ahead"
+            printf 'Compare: https://github.com/%s/compare/main...0-ss:main\n\n' "$REPO"
+            printf 'Latest upstream commits:\n\n'
+            jq -r '.commits[-10:][] | "- `" + (.sha[0:7]) + "` " + (.commit.message | split("\n")[0])' <<<"$compare"
+            printf '\nSync with a merge commit, no squash: docs/fork/WORKFLOW.md.\n'
+          } > "$RUNNER_TEMP/upstream-issue.md"
+          gh issue create --repo "$REPO" \
+            --title "Upstream has new commits" \
+            --body-file "$RUNNER_TEMP/upstream-issue.md"

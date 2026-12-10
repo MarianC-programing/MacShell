@@ -1,8 +1,8 @@
 # Contexto del fork (estado verificado)
 
 Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D4, D6, D10, F1.1, F1.2,
-F2.1, F2.3, F3 y F6 completos. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo
-lo marcado como "no verificado".
+F2, F3 y F6 completos. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo
+marcado como "no verificado".
 
 ## Repositorios
 
@@ -76,6 +76,14 @@ Hallazgos informativos del CI en `main`:
 - Shaders huérfanos: `MacLock/ripple.frag` (sin referencias) y
   `MacShell/liquidglass-fixed.frag.qsb` (sin fuente ni referencias) se eliminaron en F3.2.
 - `.pyc` versionado: eliminado en F3.3; `.gitignore` excluye `__pycache__/` y `*.pyc`.
+
+## Aviso de cambios en upstream (F2.2)
+
+Workflow `.github/workflows/upstream-watch.yml`: programado a las 06:00 UTC y con
+`workflow_dispatch`. Consulta la API pública de GitHub (`main` del fork contra `0-ss:main`); si
+upstream tiene commits que el fork no tiene y no hay un issue abierto con el título «Upstream has new
+commits», lo crea con el recuento, un enlace de comparación y los últimos commits. Permisos: solo
+`issues: write`. No hace checkout, no ejecuta código del repositorio y no usa acciones.
 
 ## Protección de `main` (fork)
 
