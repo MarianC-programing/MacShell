@@ -7,7 +7,7 @@ Fix:   each call reads the weight that Text declares explicitly (Font.Normal whe
 Usage:  cd ~/.config/quickshell/MacShell && python3 fixfont.py [--dry]
 Safe to re-run (it only touches the old pattern). Keeps a copy of every changed file next to it as <name>.qml.bak
 """
-import os,shutil
+import shutil
 import re,sys,glob
 pat=re.compile(r'((?:Fonts\.|root\.)?[fF]ontForWeight|Fonts\.forWeight)\(\s*font\.weight\s*,')
 def strip_strings(t):

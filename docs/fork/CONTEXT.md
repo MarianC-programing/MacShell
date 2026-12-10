@@ -43,7 +43,7 @@ Workflow `.github/workflows/ci.yml`, scripts en `.github/ci/`. Corre en cada PR 
 | Job | Bloquea | Línea base actual |
 | --- | --- | --- |
 | shell | `bash -n` y shellcheck (error) | 28 scripts, 0 avisos de shellcheck (F3.1) |
-| data | Lua, Python, idiomas (sintaxis y claves duplicadas) | pyflakes con 3 avisos (no bloquean); sin shaders huérfanos (F3.2) |
+| data | Lua, Python, idiomas (sintaxis y claves duplicadas) | 0 avisos de pyflakes (F3.5; antes faltaba el binario y se saltaba); sin shaders huérfanos (F3.2) |
 | qml | `qmlformat` parsea todos los `.qml` | 72 archivos; `qmllint` informa 3 líneas de error (no bloquea) |
 | apt-packages | Los paquetes de `APT_QT_PKGS` existen en Debian 13 | 12 paquetes; corre en `main` desde F1.1 |
 | secrets | gitleaks sobre todo el historial | Sin hallazgos (162 commits) |
