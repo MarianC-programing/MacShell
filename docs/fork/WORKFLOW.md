@@ -70,8 +70,7 @@ de Docker están fijadas por SHA o digest. Dependabot propone las actualizacione
 
 ## Traer cambios de upstream
 
-Pendiente de la decisión D2 de [DECISIONS.md](DECISIONS.md). Procedimiento recomendado (requiere
-permitir merge commits en `main`):
+D2 está resuelta: los merge commits están permitidos en `main`. Procedimiento:
 
 ```bash
 # 1. Actualizar las copias locales
@@ -97,6 +96,20 @@ ese ancestro y cada sincronización volvería a chocar con los mismos cambios.
 Si hay conflictos, se resuelven a favor de upstream salvo en las líneas que figuran en
 [PATCHES.md](PATCHES.md). Después de una sincronización se reejecutan F1.2 (instalador en
 contenedor) y, antes de un release, F4.
+
+### Ensayo del procedimiento (F2.1, 2026-12-09)
+
+Se probó una vez con una rama local, sin tocar upstream ni publicar nada:
+
+1. `test/upstream-sync` se creó desde `origin/main` (0.5.3) con un archivo nuevo de prueba.
+2. `sync/upstream-0.5.3-rehearsal` se creó desde `main` del fork y se mergeó con `git merge --no-ff`.
+3. El commit de merge tiene dos padres; `origin/main` sigue siendo ancestro; el archivo de upstream
+   entra en el árbol; los archivos propios del fork (CI, shim, `PATCHES.md`, `install.sh`) siguen
+   ahí; el CI local (`shell`, `data`, `qml`, `apt`) pasa.
+4. Las ramas y los worktrees de prueba se borraron después.
+
+Limitación: el cambio era sintético y no produjo conflictos. El primer conflicto real se resolverá
+al sincronizar, aplicando [PATCHES.md](PATCHES.md), y se repetirá F1.2 si toca `install.sh`.
 
 Alternativa descartada: rebasar los parches sobre upstream. Obliga a reescribir `main`, y la
 protección prohíbe el force-push.
