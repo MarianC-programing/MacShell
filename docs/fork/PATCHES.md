@@ -20,7 +20,7 @@ git log --oneline origin/main..fork/main
 | Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, una línea de `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
 | Planificación | `docs/fork/`, `AGENTS.md` | Estado, decisiones, flujo de trabajo e instrucciones para agentes | Ninguno, salvo que upstream cree los mismos archivos |
 | Limpieza | `.gitignore`, una línea de `install.sh`, `MacLock/ripple.frag`, `MacShell/liquidglass-fixed.frag.qsb` | No versionar bytecode, no copiar archivos de desarrollo a la configuración instalada y quitar shaders sin referencias | Bajo |
-| Avisos de shellcheck | `install.sh`, `MacShell/assets/open-path.sh`, `hypr-macshell/scripts/macshell-gaming.sh`, `macshell-setwall.sh`, `macshell-wallpaper.sh` | Dejar shellcheck a 0 sin cambiar el comportamiento | Bajo |
+| Avisos de shellcheck y pyflakes | `install.sh`, `MacShell/assets/open-path.sh`, `hypr-macshell/scripts/macshell-gaming.sh`, `macshell-setwall.sh`, `macshell-wallpaper.sh`, `MacLock/genius-lyrics.py`, `MacShell/genius-lyrics.py`, `MacShell/fixfont.py` | Dejar shellcheck y pyflakes a 0 sin cambiar el comportamiento | Bajo |
 
 ## 1. CI del fork
 
@@ -35,6 +35,10 @@ Todo `.github/` es nuevo respecto a upstream:
 **Motivo:** `main` solo se toca por PR; el CI demuestra que los scripts parsean, que los QML se
 parsean con Qt 6.8, que los paquetes apt existen en trixie, que no hay secretos en el historial y
 que los workflows son válidos.
+
+`check-data.sh` invoca pyflakes como `pyflakes3` o, si falta el binario, como
+`python3 -m pyflakes`: Debian instala el módulo con `python3-pyflakes` pero el ejecutable viene en
+el paquete recomendado `pyflakes3`, que `--no-install-recommends` no instala.
 
 **Al sincronizar:** si upstream añade su propio CI, no se mezclan sin decisión. Se conserva el del
 fork salvo que el de upstream cubra lo mismo. `check-apt.sh` extrae los paquetes con
@@ -98,9 +102,11 @@ no estuviera en `EXCLUDES` y arrastraba dos shaders muertos que el CI marcaba en
 **Riesgo:** bajo. Si upstream modifica o empieza a usar esos shaders, el merge dará un conflicto de
 modificación/borrado: decidir entonces si se restauran desde el historial (`git show <commit>:ruta`).
 
-## 5. Avisos de shellcheck
+## 5. Avisos de shellcheck y pyflakes
 
-Cinco avisos informados por el CI, corregidos en F3.1 sin cambiar el comportamiento:
+Informados por el CI, corregidos sin cambiar el comportamiento.
+
+Shellcheck (F3.1), cinco avisos:
 
 - `MacShell/assets/open-path.sh`: el `cd` al directorio del AppImage lleva `|| true` explícito.
 - `hypr-macshell/scripts/macshell-gaming.sh`: directiva `# shellcheck source=/dev/null` sobre el
@@ -109,9 +115,16 @@ Cinco avisos informados por el CI, corregidos en F3.1 sin cambiar el comportamie
   se usaban pasan a `_`; en `install.sh` también sale de la declaración `local`. Al corregir una,
   shellcheck destapó el mismo patrón en otra línea de `macshell-setwall.sh`.
 
+Pyflakes (F3.5), tres avisos:
+
+- `MacLock/genius-lyrics.py` y `MacShell/genius-lyrics.py` (copias idénticas): `except Exception as e`
+  pasa a `except Exception`, porque `e` no se usaba.
+- `MacShell/fixfont.py`: `import shutil` en lugar de `import os,shutil`; `os` no se usaba.
+
 **Motivo:** el CI los informaba sin bloquear. **Riesgo:** bajo; son líneas sueltas con el mismo
 significado. Si upstream las reescribe, comprobar el recuento con
-`bash .github/ci/check-shell.sh` y reaplicarlas solo si vuelven a aparecer.
+`bash .github/ci/check-shell.sh` y `bash .github/ci/check-data.sh`, y reaplicarlas solo si vuelven a
+aparecer.
 
 ## 6. Reglas al reaplicar
 

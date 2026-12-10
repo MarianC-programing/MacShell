@@ -37,11 +37,20 @@ rm -f "$tmp"
 gate "language files: JS syntax" "$bad"
 gate "language files: no duplicate keys" "$dups"
 
-if command -v pyflakes3 >/dev/null; then
-    mapfile -t PYF < <(files "*.py")
-    n=$(pyflakes3 "${PYF[@]}" 2>&1 | grep -c .)
+# Debian's python3-pyflakes with --no-install-recommends ships the module but not the pyflakes3
+# binary, so fall back to "python3 -m pyflakes" instead of skipping the check silently.
+pf=()
+if command -v pyflakes3 >/dev/null; then pf=(pyflakes3)
+elif python3 -c 'import pyflakes' >/dev/null 2>&1; then pf=(python3 -m pyflakes)
+fi
+mapfile -t PYF < <(files "*.py")
+if [ ${#pf[@]} -gt 0 ]; then
+    n=$("${pf[@]}" "${PYF[@]}" 2>&1 | grep -c .)
     echo "INFO  pyflakes findings (non-blocking): $n"
     summary "- pyflakes findings (non-blocking): **$n**"
+else
+    echo "NOTICE pyflakes not installed (pyflakes3 or python3-pyflakes): skipped"
+    summary "- pyflakes: **skipped (not installed)**"
 fi
 
 # Shaders: the .qsb is what Quickshell loads, so a source without one is probably a forgotten build.
