@@ -44,8 +44,8 @@ la rama al día, la conversación resuelta y el bloqueo de force-push y borrado 
 ### D4. Esquema de versiones del fork
 Tomada el 2026-12-09: **`<versión de upstream>-debian.<n>`**, por ejemplo `0.5.3-debian.1`. Sin `v`,
 igual que las etiquetas de upstream; `n` cuenta los releases del fork sobre esa base y vuelve a 1 al
-subir de versión de upstream. La primera etiqueta prevista es `0.5.3-debian.1`; crearla es una
-acción remota que requiere autorización.
+subir de versión de upstream. La etiqueta `0.5.3-debian.1` se creó el 2026-12-09 sobre `741342f`,
+con autorización previa; futuras etiquetas y releases requieren la misma autorización.
 
 ## Pendientes
 

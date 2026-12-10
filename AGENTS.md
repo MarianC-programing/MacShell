@@ -124,8 +124,8 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 - **F2.1 y F3 completos:** sincronización ensayada con una rama local (merge commit, ancestro de
   upstream y CI local en verde); shellcheck y pyflakes a 0, `qmllint` con tope 2, shaders huérfanos
   y `.pyc` fuera.
-- **D4 tomada:** versiones `<upstream>-debian.<n>`; primer release previsto `0.5.3-debian.1`, sin
-  etiqueta todavía (F6.1).
+- **D4 tomada y F6.1 hecha:** versiones `<upstream>-debian.<n>`; `0.5.3-debian.1` etiquetada y
+  publicada el 2026-12-09 sobre `741342f`.
 - `feature/debian-13-compat` mergeada en `main` como `ed9c420` (squash, PR #3); la rama sigue en el
   fork. F1.1 hecha.
 - Rama por defecto del fork: `main` (D1, 2026-12-09).
