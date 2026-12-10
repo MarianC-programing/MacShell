@@ -89,6 +89,10 @@ upstream tiene commits que el fork no tiene y no hay un issue abierto con el tí
 commits», lo crea con el recuento, un enlace de comparación y los últimos commits. Permisos: solo
 `issues: write`. No hace checkout, no ejecuta código del repositorio y no usa acciones.
 
+Ejecución manual el 2026-12-09 sobre `d3630b6`: `success`, «upstream is ahead by 0 commit(s)» y sin
+issue (no había commits nuevos). La ruta que crea el issue se probó con dobles locales, no contra
+GitHub.
+
 ## Protección de `main` (fork)
 
 Checks obligatorios: los 6 jobs, con la rama al día. Solo por PR (0 aprobaciones requeridas),
