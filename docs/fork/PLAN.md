@@ -79,10 +79,11 @@ Riesgo bajo. Cada tarea es independiente.
 | F3.5 Descartar los 3 avisos de pyflakes | Corregidos o justificados. |
 | F3.6 Checks de PR: plantilla y CODEOWNERS | Plantilla de PR con declaración de pruebas y limitaciones. |
 
-Estado 2026-12-09: F3.1, F3.3 y F3.6 hechas. Shellcheck da 0 avisos (5 corregidos), el `.pyc`
-salió del índice, `.gitignore` excluye `__pycache__/` y `*.pyc`, el instalador ya no copia
-`.gitignore` a la configuración, y cada PR tiene plantilla con pruebas y limitaciones (CODEOWNERS es
-informativo). F3.2, F3.4 y F3.5 pendientes.
+Estado 2026-12-09: F3.1, F3.2, F3.3 y F3.6 hechas. Shellcheck da 0 avisos (5 corregidos), los dos
+shaders huérfanos se eliminaron tras comprobar que ninguna QML los usa, el `.pyc` salió del índice,
+`.gitignore` excluye `__pycache__/` y `*.pyc`, el instalador ya no copia `.gitignore` a la
+configuración, y cada PR tiene plantilla con pruebas y limitaciones (CODEOWNERS es informativo).
+F3.4 y F3.5 pendientes.
 
 ## F4. Verificación en Hyprland real
 
