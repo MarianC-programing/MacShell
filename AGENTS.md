@@ -44,8 +44,9 @@ Fórmulas de autorización: `Autorizo push y PR de la rama <rama>` y
     https://github.com/MarianC-programing/MacShell.git <rama>
   ```
 
-- El token de `gh` no tiene el scope `workflow`: un push que toque `.github/workflows/` puede
-  rechazarse hasta ampliarlo con `gh auth refresh -s workflow` (necesario para F2.2).
+- El token de `gh` no lista el scope `workflow`, pero el push de
+  `.github/workflows/upstream-watch.yml` se aceptó el 2026-12-09. Si otro push a workflows se
+  rechaza, ampliarlo con `gh auth refresh -s workflow`.
 - `gh` resuelve el repositorio desde `origin`, que apunta al upstream `0-ss/MacShell`. Para ver o
   crear PR del fork hay que pasar `--repo MarianC-programing/MacShell`; el remoto `fork` es el del
   fork.

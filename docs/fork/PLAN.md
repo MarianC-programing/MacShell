@@ -92,7 +92,8 @@ configuración, y cada PR tiene plantilla con pruebas y limitaciones (CODEOWNERS
 ## F4. Verificación en Hyprland real
 
 Es manual y la hace la usuaria en su máquina Debian 13. Sin esto no se afirma que algo funciona
-en pantalla.
+en pantalla. Lista detallada con comandos y tabla de resultados:
+[F4-CHECKLIST.md](F4-CHECKLIST.md). Preparada el 2026-12-09; ejecución pendiente.
 
 Lista a ejecutar tras integrar F1 y antes de cualquier release del fork:
 

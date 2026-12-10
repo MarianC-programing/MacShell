@@ -16,6 +16,7 @@ Ruta local: `/home/marian01/src/MacShell/docs/fork/`
 | [DECISIONS.md](DECISIONS.md) | Decisiones tomadas y decisiones que esperan respuesta. |
 | [PATCHES.md](PATCHES.md) | Cada diferencia con upstream, su motivo y qué conservar al sincronizar. |
 | [CHANGELOG.md](CHANGELOG.md) | Diferencias del fork por versión de upstream. |
+| [F4-CHECKLIST.md](F4-CHECKLIST.md) | Lista manual para la sesión Hyprland real y tabla de resultados. |
 
 ## Resumen en cinco líneas
 
