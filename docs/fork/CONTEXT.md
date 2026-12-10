@@ -1,8 +1,8 @@
 # Contexto del fork (estado verificado)
 
 Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D4, D6, D10, F1.1, F1.2,
-F2.1, F2.3, F3 completo y F6.2/F6.3. Todo lo de esta página se comprobó en la máquina o en GitHub,
-salvo lo marcado como "no verificado".
+F2.1, F2.3, F3 y F6 completos. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo
+lo marcado como "no verificado".
 
 ## Repositorios
 
@@ -36,8 +36,10 @@ sincronización real aún no ha ocurrido.
 
 ## Versiones
 
-Esquema decidido (D4): `<upstream>-debian.<n>`, sin `v` (upstream tampoco la usa). Primera etiqueta
-prevista: `0.5.3-debian.1`, aún sin crear. El changelog está en [CHANGELOG.md](CHANGELOG.md).
+Esquema decidido (D4): `<upstream>-debian.<n>`, sin `v` (upstream tampoco la usa). Etiqueta
+`0.5.3-debian.1` creada el 2026-12-09 sobre `741342f`, con su
+[release](https://github.com/MarianC-programing/MacShell/releases/tag/0.5.3-debian.1). El changelog
+está en [CHANGELOG.md](CHANGELOG.md).
 
 ## Pull requests
 

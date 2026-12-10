@@ -4,10 +4,10 @@ Base upstream actual: `0.5.3`. Esquema de versiones: `<versión de upstream>-deb
 etiquetas no llevan `v`, igual que las de upstream. Solo se anotan las diferencias con esa base; el
 detalle de cada parche está en [PATCHES.md](PATCHES.md).
 
-## 0.5.3-debian.1 — sin etiqueta todavía
+## 0.5.3-debian.1 — 2026-12-09
 
-Primera versión prevista del fork sobre 0.5.3. La etiqueta y la release se crearán con autorización
-(F6.1).
+Primera versión del fork sobre 0.5.3, etiquetada sobre `741342f` y publicada como
+[release](https://github.com/MarianC-programing/MacShell/releases/tag/0.5.3-debian.1).
 
 - Soporte Debian 13 (trixie): paquetes Qt partidos, `trixie-backports` para Hyprland y Quickshell,
   mapeos apt (`libgl1-mesa-dri`, `pkexec`, `python3-numpy`) y guía en [DEBIAN.md](../DEBIAN.md).
