@@ -13,7 +13,7 @@ Lee `docs/fork/` en este orden:
 | --- | --- |
 | `docs/fork/CONTEXT.md` | Estado verificado del fork, upstream y entorno (fecha en el archivo). |
 | `docs/fork/PLAN.md` | Fases F0–F6, tareas y criterios de aceptación. |
-| `docs/fork/DECISIONS.md` | Decisiones tomadas y pendientes (D4, D7, D9). |
+| `docs/fork/DECISIONS.md` | Decisiones tomadas y pendientes (D7, D9). |
 | `docs/fork/PATCHES.md` | Diferencias con upstream y qué conservar al sincronizar. |
 | `docs/fork/WORKFLOW.md` | Ramas, PR, CI, autorizaciones y sincronización con upstream. |
 
@@ -124,6 +124,8 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 - **F2.1 y F3 completos:** sincronización ensayada con una rama local (merge commit, ancestro de
   upstream y CI local en verde); shellcheck y pyflakes a 0, `qmllint` con tope 2, shaders huérfanos
   y `.pyc` fuera.
+- **D4 tomada:** versiones `<upstream>-debian.<n>`; primer release previsto `0.5.3-debian.1`, sin
+  etiqueta todavía (F6.1).
 - `feature/debian-13-compat` mergeada en `main` como `ed9c420` (squash, PR #3); la rama sigue en el
   fork. F1.1 hecha.
 - Rama por defecto del fork: `main` (D1, 2026-12-09).

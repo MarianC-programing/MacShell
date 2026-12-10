@@ -17,7 +17,7 @@ git log --oneline origin/main..fork/main
 | Área | Archivos | Motivo | Riesgo de conflicto |
 | --- | --- | --- | --- |
 | CI y proceso | `.github/ci/`, `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.github/pull_request_template.md`, `.github/CODEOWNERS` | Proteger `main`, detectar roturas y declarar pruebas y limitaciones en cada PR | Bajo, salvo que upstream añada su propio CI |
-| Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, una línea de `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
+| Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, sección del fork en `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
 | Planificación | `docs/fork/`, `AGENTS.md` | Estado, decisiones, flujo de trabajo e instrucciones para agentes | Ninguno, salvo que upstream cree los mismos archivos |
 | Limpieza | `.gitignore`, una línea de `install.sh`, `MacLock/ripple.frag`, `MacShell/liquidglass-fixed.frag.qsb` | No versionar bytecode, no copiar archivos de desarrollo a la configuración instalada y quitar shaders sin referencias | Bajo |
 | Avisos de shellcheck y pyflakes | `install.sh`, `MacShell/assets/open-path.sh`, `hypr-macshell/scripts/macshell-gaming.sh`, `macshell-setwall.sh`, `macshell-wallpaper.sh`, `MacLock/genius-lyrics.py`, `MacShell/genius-lyrics.py`, `MacShell/fixfont.py` | Dejar shellcheck y pyflakes a 0 sin cambiar el comportamiento | Bajo |
@@ -80,13 +80,14 @@ versiones nuevas. **Riesgo:** bajo; solo cambia si Qt cambia la API del tipo.
 
 ### `docs/DEBIAN.md` y `README.md`
 
-Guía de instalación en Debian 13 y una línea en el README que remite a ella. **Riesgo:** bajo.
-Mantener la guía al día si cambian los paquetes o el procedimiento.
+Guía de instalación en Debian 13 y una sección breve al principio del README que identifica el fork,
+remite a la guía y da el comando de instalación. **Riesgo:** bajo. Mantener ambos al día si cambian
+los paquetes o el procedimiento.
 
 ## 3. Planificación y AGENTS
 
-`docs/fork/` (contexto, plan, decisiones, workflow y este archivo) y `AGENTS.md` son propios del
-fork. No afectan a la ejecución de MacShell. **Al sincronizar:** no se reemplazan por archivos de
+`docs/fork/` (contexto, plan, decisiones, workflow, changelog y este archivo) y `AGENTS.md` son
+propios del fork. No afectan a la ejecución de MacShell. **Al sincronizar:** no se reemplazan por archivos de
 upstream; si upstream crea un `AGENTS.md`, se fusiona el contenido útil y se conserva el flujo del
 fork.
 

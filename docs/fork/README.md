@@ -15,6 +15,7 @@ Ruta local: `/home/marian01/src/MacShell/docs/fork/`
 | [WORKFLOW.md](WORKFLOW.md) | Reglas de trabajo: ramas, PR, CI, autorizaciones y cómo traer cambios de upstream. |
 | [DECISIONS.md](DECISIONS.md) | Decisiones tomadas y decisiones que esperan respuesta. |
 | [PATCHES.md](PATCHES.md) | Cada diferencia con upstream, su motivo y qué conservar al sincronizar. |
+| [CHANGELOG.md](CHANGELOG.md) | Diferencias del fork por versión de upstream. |
 
 ## Resumen en cinco líneas
 
@@ -23,8 +24,8 @@ Ruta local: `/home/marian01/src/MacShell/docs/fork/`
    `delete_branch_on_merge` activos, `enforce_admins` activo.
 3. F1 está completo: el soporte Debian 13 está en `main` y el job `apt-packages` corre en cada PR.
 4. F1.2 se probó en contenedor `debian:trixie`; la prueba en sesión real sigue pendiente (F4).
-5. F2.1, F2.3 y F3 están hechos; faltan F2.2 (necesita el scope `workflow`), F4 (sesión real) y
-   F5–F6.
+5. F2.1, F2.3, F3, F6.2 y F6.3 están hechos; faltan F2.2 (scope `workflow`), F4 (sesión real), F5 y
+   la etiqueta de F6.1.
 
 ## Reglas permanentes
 
