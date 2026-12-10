@@ -119,6 +119,10 @@ Cada uno solo entra si la usuaria lo confirma.
 | F6.2 `CHANGELOG` del fork | Lista de las diferencias con cada versión de upstream. |
 | F6.3 README del fork | Sección breve que dice qué añade el fork y cómo instalarlo en Debian 13. |
 
+Estado 2026-12-09: F6.1 decidida (D4) pero **sin etiqueta**; F6.2 y F6.3 hechas, con
+[CHANGELOG.md](CHANGELOG.md) y una sección del fork en el README raíz. Crear la etiqueta y la
+release sigue pendiente y requiere autorización.
+
 ## Riesgos
 
 | Riesgo | Mitigación |

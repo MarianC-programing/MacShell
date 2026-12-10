@@ -1,8 +1,8 @@
 # Contexto del fork (estado verificado)
 
-Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D6, D10, F1.1, F1.2, F2.1,
-F2.3 y F3 completo. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo marcado
-como "no verificado".
+Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D4, D6, D10, F1.1, F1.2,
+F2.1, F2.3, F3 completo y F6.2/F6.3. Todo lo de esta página se comprobó en la máquina o en GitHub,
+salvo lo marcado como "no verificado".
 
 ## Repositorios
 
@@ -33,6 +33,11 @@ Procedimiento en [WORKFLOW.md](WORKFLOW.md). Ensayado el 2026-12-09 (F2.1) con u
 publicar: merge commit de dos padres, `origin/main` sigue siendo ancestro, los archivos del fork se
 conservan y el CI local pasa. Upstream sigue en 0.5.3 sin commits nuevos, así que la primera
 sincronización real aún no ha ocurrido.
+
+## Versiones
+
+Esquema decidido (D4): `<upstream>-debian.<n>`, sin `v` (upstream tampoco la usa). Primera etiqueta
+prevista: `0.5.3-debian.1`, aún sin crear. El changelog está en [CHANGELOG.md](CHANGELOG.md).
 
 ## Pull requests
 

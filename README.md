@@ -39,6 +39,12 @@ purpose: it runs as its own process, so a shell crash can never take the lock wi
 
 Best icon pack for the shell: https://github.com/Scrimas/MacOS-Like
 
+> **Debian 13 fork:** this repository is [MarianC-programing/MacShell](https://github.com/MarianC-programing/MacShell),
+> a fork of [0-ss/MacShell](https://github.com/0-ss/MacShell) based on 0.5.3. It adds Debian 13
+> (trixie) support (backports packages, Qt 6.8 shims and CI) on top of upstream. To install it on
+> Debian 13: `git clone https://github.com/MarianC-programing/MacShell && cd MacShell && bash install.sh`;
+> see [docs/DEBIAN.md](docs/DEBIAN.md). The rest of this README applies as-is.
+
 > **Heads up:** this targets **Hyprland 0.55+ with a Lua config** (`hyprland.lua`) and a recent **Quickshell (0.3.x)**.
 > See [Requirements](#requirements) and [Known issues](#known-issues).
 
