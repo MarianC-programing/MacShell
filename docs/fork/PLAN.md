@@ -79,11 +79,11 @@ Riesgo bajo. Cada tarea es independiente.
 | F3.5 Descartar los 3 avisos de pyflakes | Corregidos o justificados. |
 | F3.6 Checks de PR: plantilla y CODEOWNERS | Plantilla de PR con declaración de pruebas y limitaciones. |
 
-Estado 2026-12-09: F3.1, F3.2, F3.3, F3.5 y F3.6 hechas. Shellcheck y pyflakes dan 0 avisos, los
-dos shaders huérfanos se eliminaron tras comprobar que ninguna QML los usa, el `.pyc` salió del
+Estado 2026-12-09: **F3 completo** (F3.1–F3.6). Shellcheck y pyflakes dan 0 avisos, el CI falla si
+`qmllint` pasa de 2 errores (los dos actuales son falsos positivos de ids en componentes inline),
+los shaders huérfanos se eliminaron tras comprobar que ninguna QML los usa, el `.pyc` salió del
 índice, `.gitignore` excluye `__pycache__/` y `*.pyc`, el instalador ya no copia `.gitignore` a la
 configuración, y cada PR tiene plantilla con pruebas y limitaciones (CODEOWNERS es informativo).
-Solo queda F3.4 (tope de `qmllint`).
 
 ## F4. Verificación en Hyprland real
 
