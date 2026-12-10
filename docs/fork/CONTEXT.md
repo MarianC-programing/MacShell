@@ -56,6 +56,10 @@ está en [CHANGELOG.md](CHANGELOG.md).
 - Fork #9: shaders sin referencias (F3.2).
 - Fork #10: pyflakes real en CI y sus avisos (F3.5).
 - Fork #11: tope de `qmllint` (F3.4).
+- Fork #12: ensayo del procedimiento de sincronización (F2.1).
+- Fork #13: D4, changelog del fork y sección del README (F6.2/F6.3).
+- Fork #14: documentar la etiqueta y release `0.5.3-debian.1` (F6.1).
+- Fork #15: aviso diario de commits nuevos en upstream (F2.2).
 
 ## CI del fork
 
