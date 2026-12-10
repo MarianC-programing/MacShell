@@ -114,18 +114,20 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 
 ## Estado del fork (verificado 2026-12-09)
 
-- `main` contiene upstream 0.5.3 + CI (`1d30c6c`) + soporte Debian 13 (`ed9c420`, PR #3) +
-  planificación (`2aefab7`, PR #2). Protegida: 6 checks, rama al día, solo por PR, sin force-push
-  ni borrado, `enforce_admins` activo (D10). El historial lineal ya no se exige (D2), así que los
-  merge commits están permitidos.
+- `main` contiene upstream 0.5.3 + CI + soporte Debian 13 + planificación + F3 (tip `dd82d45` al
+  escribir esto). Protegida: 6 checks, rama al día, solo por PR, sin force-push ni borrado,
+  `enforce_admins` activo (D10). El historial lineal ya no se exige (D2), así que los merge commits
+  están permitidos.
 - Upstream sin commits nuevos (`main..origin/main` = 0).
 - **F0 completo:** ramas viejas borradas (D6), `delete_branch_on_merge` activo (F0.4) e issues
   activos con etiquetas de tipo, área, prioridad y riesgo (F0.5).
+- **F2.1 y F3 completos:** sincronización ensayada con una rama local (merge commit, ancestro de
+  upstream y CI local en verde); shellcheck y pyflakes a 0, `qmllint` con tope 2, shaders huérfanos
+  y `.pyc` fuera.
 - `feature/debian-13-compat` mergeada en `main` como `ed9c420` (squash, PR #3); la rama sigue en el
   fork. F1.1 hecha.
 - Rama por defecto del fork: `main` (D1, 2026-12-09).
-- PR #1 (CI), #2 (planificación) y #3 (Debian 13) mergeadas. PR upstream #63 abierto, fuera de
-  alcance.
+- PR #1–#11 mergeadas. PR upstream #63 abierto, fuera de alcance.
 - Sin verificar: sesión completa en Hyprland real (F4), `MacInstaller`/`MacGreeter` con Qt 6.8,
   aspecto visual del shim, Ubuntu. El instalador sí pasó F1.2 en contenedor `debian:trixie`.
 

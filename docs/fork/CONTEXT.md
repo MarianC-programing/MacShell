@@ -1,8 +1,8 @@
 # Contexto del fork (estado verificado)
 
-Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D6, D10, F1.1, F1.2 y la
-lista de parches (F2.3). Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo
-marcado como "no verificado".
+Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D6, D10, F1.1, F1.2, F2.1,
+F2.3 y F3 completo. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo marcado
+como "no verificado".
 
 ## Repositorios
 
@@ -20,12 +20,19 @@ Estructura del repositorio: `MacShell/` (shell de Quickshell), `MacLock/`, `MacG
 
 | Rama | Dónde | Qué es |
 | --- | --- | --- |
-| `main` | fork | Upstream 0.5.3 más el CI (`1d30c6c`) y el soporte Debian 13 (`ed9c420`, squash de la PR #3). Protegida. **Rama por defecto desde el 2026-12-09.** |
+| `main` | fork | Upstream 0.5.3 + CI + Debian 13 + planificación + F3. Tip `dd82d45` (2026-12-09). Protegida y rama por defecto. |
 | `feature/debian-13-compat` | fork y local | Soporte Debian 13, mergeado en `main` como `ed9c420`. La rama sigue en el fork. Base del PR #63. |
 | `debian-support` | solo local | Borrada del fork el 2026-12-09 (D6); salía de 0.2.0 y su parche Debian está superado. |
 | `debian-13-support` | solo local | Borrada del fork el 2026-12-09 (D6); mismo caso. La copia local tiene un commit más que el remoto. |
 | `backup/debian-wip-2026-12-06` | solo local | Respaldo del trabajo sin commitear de antes del rebase (`f2b2a89`). |
 | `docs/fork-plan` | fork y local | Planificación del fork y `AGENTS.md`. Mergeada en `main` como `2aefab7` (PR #2). |
+
+## Sincronización con upstream
+
+Procedimiento en [WORKFLOW.md](WORKFLOW.md). Ensayado el 2026-12-09 (F2.1) con una rama local sin
+publicar: merge commit de dos padres, `origin/main` sigue siendo ancestro, los archivos del fork se
+conservan y el CI local pasa. Upstream sigue en 0.5.3 sin commits nuevos, así que la primera
+sincronización real aún no ha ocurrido.
 
 ## Pull requests
 
@@ -34,6 +41,14 @@ Estructura del repositorio: `MacShell/` (shell de Quickshell), `MacLock/`, `MacG
 - Fork #1: CI. Mergeado.
 - Fork #2: planificación y `AGENTS.md`. Mergeado con squash como `2aefab7`.
 - Fork #3: soporte Debian 13 (F1.1). Mergeado con squash como `ed9c420`.
+- Fork #4: cierre de F0, D6 y D10.
+- Fork #5: `PATCHES.md` (F2.3).
+- Fork #6: quitar `.pyc` y añadir `.gitignore` (F3.3).
+- Fork #7: plantilla de PR y CODEOWNERS (F3.6).
+- Fork #8: avisos de shellcheck (F3.1).
+- Fork #9: shaders sin referencias (F3.2).
+- Fork #10: pyflakes real en CI y sus avisos (F3.5).
+- Fork #11: tope de `qmllint` (F3.4).
 
 ## CI del fork
 
@@ -46,7 +61,7 @@ Workflow `.github/workflows/ci.yml`, scripts en `.github/ci/`. Corre en cada PR 
 | data | Lua, Python, idiomas (sintaxis y claves duplicadas) | 0 avisos de pyflakes (F3.5; antes faltaba el binario y se saltaba); sin shaders huérfanos (F3.2) |
 | qml | `qmlformat` parsea todos los `.qml` | 72 archivos; `qmllint` con tope de 2 errores (F3.4; falsos positivos de ids en componentes inline) |
 | apt-packages | Los paquetes de `APT_QT_PKGS` existen en Debian 13 | 12 paquetes; corre en `main` desde F1.1 |
-| secrets | gitleaks sobre todo el historial | Sin hallazgos (162 commits) |
+| secrets | gitleaks sobre todo el historial | Sin hallazgos |
 | workflows | actionlint | Limpio |
 
 Hallazgos informativos del CI en `main`:
