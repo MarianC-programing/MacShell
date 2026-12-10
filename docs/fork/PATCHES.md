@@ -16,7 +16,7 @@ git log --oneline origin/main..fork/main
 
 | Área | Archivos | Motivo | Riesgo de conflicto |
 | --- | --- | --- | --- |
-| CI y proceso | `.github/ci/`, `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.github/pull_request_template.md`, `.github/CODEOWNERS` | Proteger `main`, detectar roturas y declarar pruebas y limitaciones en cada PR | Bajo, salvo que upstream añada su propio CI |
+| CI y proceso | `.github/ci/`, `.github/workflows/ci.yml`, `.github/workflows/upstream-watch.yml`, `.github/dependabot.yml`, `.github/pull_request_template.md`, `.github/CODEOWNERS` | Proteger `main`, detectar roturas, avisar de cambios en upstream y declarar pruebas y limitaciones en cada PR | Bajo, salvo que upstream añada su propio CI |
 | Soporte Debian 13 | `install.sh`, `compat/qt-6.8/RectangularShadow.qml`, `docs/DEBIAN.md`, sección del fork en `README.md` | Que MacShell arranque y se instale en Debian 13 (Qt 6.8, paquetes partidos, sin `Inter Variable`) | Alto en `install.sh`; bajo en el resto |
 | Planificación | `docs/fork/`, `AGENTS.md` | Estado, decisiones, flujo de trabajo e instrucciones para agentes | Ninguno, salvo que upstream cree los mismos archivos |
 | Limpieza | `.gitignore`, una línea de `install.sh`, `MacLock/ripple.frag`, `MacShell/liquidglass-fixed.frag.qsb` | No versionar bytecode, no copiar archivos de desarrollo a la configuración instalada y quitar shaders sin referencias | Bajo |
@@ -30,6 +30,8 @@ Todo `.github/` es nuevo respecto a upstream:
   `debian:trixie`; acciones fijadas por SHA; permisos de solo lectura.
 - `ci/*.sh`: comprobaciones y resumen para GitHub Actions.
 - `dependabot.yml`: actualizaciones de las acciones fijadas.
+- `upstream-watch.yml`: aviso diario de commits nuevos en upstream; solo `issues: write`, sin
+  checkout ni acciones, y deduplica por issue abierto.
 - `pull_request_template.md` y `CODEOWNERS`: plantilla de PR y responsable informativo.
 - `check-qml.sh`: `qmllint` no bloquea por warnings, pero el número de líneas `^Error:` no puede
   pasar de 2 (F3.4). Los dos errores actuales son ids repetidos en componentes inline distintos (un

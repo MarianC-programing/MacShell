@@ -114,6 +114,18 @@ al sincronizar, aplicando [PATCHES.md](PATCHES.md), y se repetirá F1.2 si toca 
 Alternativa descartada: rebasar los parches sobre upstream. Obliga a reescribir `main`, y la
 protección prohíbe el force-push.
 
+## Aviso de cambios en upstream (F2.2)
+
+`.github/workflows/upstream-watch.yml` corre a diario (06:00 UTC) y a mano desde Actions. Si
+`0-ss/MacShell` tiene commits que `main` no tiene y no hay un issue abierto, abre uno titulado
+«Upstream has new commits» con el recuento, el enlace de comparación y los últimos commits. No
+necesita secretos: usa el `GITHUB_TOKEN` con solo `issues: write`, no hace checkout y no usa
+acciones.
+
+Para atenderlo: seguir «Traer cambios de upstream» y cerrar el issue al mergear la PR de
+sincronización (con `Closes #N` en el cuerpo). Si upstream sigue avanzando con el issue abierto, no
+se abre otro; el enlace de comparación del issue muestra el estado actual.
+
 ## Actualizar la instalación local
 
 1. Respaldar `~/.config/quickshell/MacShell` y `hyprland.lua` (por ejemplo `cp -a` con fecha).

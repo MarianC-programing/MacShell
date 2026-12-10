@@ -63,10 +63,12 @@ Depende de D2. Detalle del procedimiento en [WORKFLOW.md](WORKFLOW.md).
 | F2.2 Aviso automático de cambios nuevos en upstream | Un workflow programado abre un issue cuando upstream tiene commits que el fork no tiene. Solo permiso `issues: write`, sin acceso a código. Acciones fijadas por SHA. |
 | F2.3 Lista de parches propios | `docs/fork/PATCHES.md` enumera cada diferencia con upstream y su motivo, para decidir qué reaplicar si hay conflicto. |
 
-Estado 2026-12-09: F2.1 y F2.3 hechas. El procedimiento se ensayó con una rama local: merge commit
-de dos padres, `origin/main` como ancestro y CI local en verde; no hubo conflictos porque el cambio
-era sintético y no se publicó nada. `PATCHES.md` está revisado contra `origin/main` = 0.5.3. F2.2
-pendiente: necesita un workflow y el scope `workflow` del token.
+Estado 2026-12-09: **F2 completo.** F2.1 ensayada con una rama local: merge commit de dos padres,
+`origin/main` como ancestro y CI local en verde; no hubo conflictos porque el cambio era sintético y
+no se publicó nada. F2.3 revisada contra `origin/main` = 0.5.3. F2.2:
+`.github/workflows/upstream-watch.yml` compara `main` con `0-ss:main` cada día a las 06:00 UTC (y a
+mano con `workflow_dispatch`); si upstream va por delante y no hay un issue abierto, abre uno con el
+recuento y los últimos commits. Solo tiene `issues: write`, no hace checkout ni usa acciones.
 
 ## F3. Calidad y CI
 

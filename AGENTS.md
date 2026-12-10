@@ -121,15 +121,16 @@ Instalación: `~/.config/quickshell/MacShell`, `~/.config/quickshell/MacLock`,
 - Upstream sin commits nuevos (`main..origin/main` = 0).
 - **F0 completo:** ramas viejas borradas (D6), `delete_branch_on_merge` activo (F0.4) e issues
   activos con etiquetas de tipo, área, prioridad y riesgo (F0.5).
-- **F2.1 y F3 completos:** sincronización ensayada con una rama local (merge commit, ancestro de
-  upstream y CI local en verde); shellcheck y pyflakes a 0, `qmllint` con tope 2, shaders huérfanos
-  y `.pyc` fuera.
+- **F2 y F3 completos:** sincronización ensayada con una rama local (merge commit, ancestro de
+  upstream y CI local en verde); `upstream-watch.yml` avisa a diario de commits nuevos en upstream
+  (solo `issues: write`, sin checkout); shellcheck y pyflakes a 0, `qmllint` con tope 2, shaders
+  huérfanos y `.pyc` fuera.
 - **D4 tomada y F6.1 hecha:** versiones `<upstream>-debian.<n>`; `0.5.3-debian.1` etiquetada y
   publicada el 2026-12-09 sobre `741342f`.
 - `feature/debian-13-compat` mergeada en `main` como `ed9c420` (squash, PR #3); la rama sigue en el
   fork. F1.1 hecha.
 - Rama por defecto del fork: `main` (D1, 2026-12-09).
-- PR #1–#11 mergeadas. PR upstream #63 abierto, fuera de alcance.
+- PR #1–#15 mergeadas. PR upstream #63 abierto, fuera de alcance.
 - Sin verificar: sesión completa en Hyprland real (F4), `MacInstaller`/`MacGreeter` con Qt 6.8,
   aspecto visual del shim, Ubuntu. El instalador sí pasó F1.2 en contenedor `debian:trixie`.
 

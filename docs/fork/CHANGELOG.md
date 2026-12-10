@@ -17,3 +17,8 @@ Primera versión del fork sobre 0.5.3, etiquetada sobre `741342f` y publicada co
   shellcheck y pyflakes a 0 y un tope de 2 errores de `qmllint`.
 - Planificación en `docs/fork/` y `AGENTS.md`; plantilla de PR y CODEOWNERS.
 - Limpieza: sin `.pyc` versionados ni shaders huérfanos.
+
+## Sin publicar (después de 0.5.3-debian.1)
+
+- Workflow `upstream-watch.yml`: aviso diario de commits nuevos en upstream (F2.2). No cambia el
+  shell ni la instalación.
