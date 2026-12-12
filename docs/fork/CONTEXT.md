@@ -1,8 +1,9 @@
 # Contexto del fork (estado verificado)
 
-Fecha de verificación: 2026-12-08. Actualizado el 2026-12-09 con D1, D2, D4, D6, D10, F1.1, F1.2,
-F2, F3 y F6 completos. Todo lo de esta página se comprobó en la máquina o en GitHub, salvo lo
-marcado como "no verificado".
+Fecha de verificación: 2026-12-12. Actualizado el 2026-12-12: la PR #16 está mergeada, upstream
+sigue sin commits nuevos y el aviso programado (F2.2) ya ha corrido. El resto del estado se verificó
+el 2026-12-09 (D1, D2, D4, D6, D10, F1.1, F1.2, F2, F3 y F6). Todo lo de esta página se comprobó en
+la máquina o en GitHub, salvo lo marcado como "no verificado".
 
 ## Repositorios
 
@@ -20,7 +21,7 @@ Estructura del repositorio: `MacShell/` (shell de Quickshell), `MacLock/`, `MacG
 
 | Rama | Dónde | Qué es |
 | --- | --- | --- |
-| `main` | fork | Upstream 0.5.3 + CI + Debian 13 + planificación + F3. Tip `dd82d45` (2026-12-09). Protegida y rama por defecto. |
+| `main` | fork | Upstream 0.5.3 + CI + Debian 13 + planificación + F3 + lista de F4. Tip `26643bc` (PR #16). Protegida y rama por defecto. |
 | `feature/debian-13-compat` | fork y local | Soporte Debian 13, mergeado en `main` como `ed9c420`. La rama sigue en el fork. Base del PR #63. |
 | `debian-support` | solo local | Borrada del fork el 2026-12-09 (D6); salía de 0.2.0 y su parche Debian está superado. |
 | `debian-13-support` | solo local | Borrada del fork el 2026-12-09 (D6); mismo caso. La copia local tiene un commit más que el remoto. |
@@ -60,6 +61,7 @@ está en [CHANGELOG.md](CHANGELOG.md).
 - Fork #13: D4, changelog del fork y sección del README (F6.2/F6.3).
 - Fork #14: documentar la etiqueta y release `0.5.3-debian.1` (F6.1).
 - Fork #15: aviso diario de commits nuevos en upstream (F2.2).
+- Fork #16: lista de comprobación manual de F4. Mergeada el 2026-12-09.
 
 ## CI del fork
 
@@ -90,8 +92,9 @@ commits», lo crea con el recuento, un enlace de comparación y los últimos com
 `issues: write`. No hace checkout, no ejecuta código del repositorio y no usa acciones.
 
 Ejecución manual el 2026-12-09 sobre `d3630b6`: `success`, «upstream is ahead by 0 commit(s)» y sin
-issue (no había commits nuevos). La ruta que crea el issue se probó con dobles locales, no contra
-GitHub.
+issue (no había commits nuevos). Las ejecuciones programadas del 2026-12-10 y 2026-12-11 también
+terminaron en `success`, sin commits nuevos y sin abrir issue. La ruta que crea el issue se probó
+con dobles locales, no contra GitHub.
 
 ## Protección de `main` (fork)
 
